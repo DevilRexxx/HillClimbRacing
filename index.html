@@ -1553,7 +1553,7 @@ html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var
     isPortrait() { return this.h > this.w; }
 
     baseZoom() {
-      if (this.isPortrait()) return clamp(this.w / 560, 0.56, 0.88);
+      if (this.isPortrait()) return clamp(this.w / 460, 0.66, 0.94);
       return clamp(Math.min(this.w / 820, this.h / 420), 0.65, 1.18);
     }
 
@@ -1616,11 +1616,10 @@ html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var
       }
     }
 
-    /* Smooth quadratic spline path over terrain samples */
+    /* Smooth quadratic spline path over terrain samples (continues current subpath!) */
     traceSmoothTerrain(c, x0, x1, step, yFn) {
       let prevX = x0;
       let prevY = yFn(x0);
-      c.moveTo(prevX, prevY);
       for (let x = x0 + step; x <= x1; x += step) {
         const y = yFn(x);
         const mx = (prevX + x) * 0.5;
@@ -1681,10 +1680,29 @@ html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var
       c.beginPath(); c.arc(sx, sy, 23, 0, 6.283); c.fill();
 
       if (b.id === 'moon') {
+        // Detailed Earthrise in lunar sky
         const ex = w * 0.22;
-        const ey = h * 0.2;
-        c.fillStyle = '#2563eb'; c.beginPath(); c.arc(ex, ey, 18, 0, 6.283); c.fill();
-        c.fillStyle = '#4ade80'; c.beginPath(); c.arc(ex - 5, ey - 3, 6.5, 0, 6.283); c.arc(ex + 6, ey + 4, 5.5, 0, 6.283); c.fill();
+        const ey = h * 0.22;
+        const eGlow = c.createRadialGradient(ex, ey, 14, ex, ey, 44);
+        eGlow.addColorStop(0, 'rgba(56,189,248,.42)');
+        eGlow.addColorStop(1, 'rgba(56,189,248,0)');
+        c.fillStyle = eGlow; c.beginPath(); c.arc(ex, ey, 44, 0, 6.283); c.fill();
+
+        const eGrad = c.createRadialGradient(ex - 6, ey - 6, 3, ex, ey, 22);
+        eGrad.addColorStop(0, '#60a5fa');
+        eGrad.addColorStop(0.65, '#2563eb');
+        eGrad.addColorStop(1, '#1e3a8a');
+        c.fillStyle = eGrad; c.beginPath(); c.arc(ex, ey, 21, 0, 6.283); c.fill();
+
+        c.save();
+        c.beginPath(); c.arc(ex, ey, 21, 0, 6.283); c.clip();
+        c.fillStyle = '#22c55e';
+        c.beginPath(); c.ellipse(ex - 7, ey - 4, 8, 5, 0.4, 0, 6.283); c.fill();
+        c.beginPath(); c.ellipse(ex + 8, ey + 5, 7, 6, -0.3, 0, 6.283); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.55)';
+        c.beginPath(); c.ellipse(ex - 3, ey - 10, 12, 3, 0.2, 0, 6.283); c.fill();
+        c.beginPath(); c.ellipse(ex + 4, ey + 11, 10, 2.5, -0.1, 0, 6.283); c.fill();
+        c.restore();
       }
 
       if (b.clouds) {
@@ -1696,18 +1714,19 @@ html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var
         }
       }
 
-      // Shaded 3-layer parallax mountains
+      // Shaded 3-layer parallax mountains (always visible above foreground hills!)
+      const port = this.isPortrait();
       for (let l = 0; l < 3; l++) {
-        const mg = c.createLinearGradient(0, h * 0.45, 0, h);
-        mg.addColorStop(0, b.mts[l]);
-        mg.addColorStop(1, shadeColor(b.mts[l], -0.25));
+        const mg = c.createLinearGradient(0, h * 0.35, 0, h);
+        mg.addColorStop(0, shadeColor(b.mts[l], 0.08));
+        mg.addColorStop(1, shadeColor(b.mts[l], -0.22));
         c.fillStyle = mg;
         c.beginPath();
         c.moveTo(0, h);
         const off = this.cx * [0.06, 0.14, 0.25][l];
-        const by = h * [0.6, 0.69, 0.78][l];
-        const amp = [60, 42, 30][l];
-        for (let q = 0; q <= w + 32; q += 26) {
+        const by = h * (port ? [0.42, 0.48, 0.53][l] : [0.48, 0.56, 0.64][l]);
+        const amp = [54, 38, 26][l];
+        for (let q = 0; q <= w + 32; q += 24) {
           const wx = q + off;
           c.lineTo(q, by + Math.sin(wx * 0.0022 + l * 2.1) * amp + Math.cos(wx * 0.0053 + l * 4.3) * amp * 0.45);
         }
@@ -1724,10 +1743,10 @@ html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var
       c.scale(this.cz, this.cz);
       c.translate(-this.cx, -this.cy);
 
-      const hw = (w * 0.85) / this.cz;
-      const vL = this.cx - hw - 120;
-      const vR = this.cx + hw + 180;
-      const vB = this.cy + (h * 0.78) / this.cz + 260;
+      const hw = (w * 0.95) / this.cz;
+      const vL = this.cx - hw - 160;
+      const vR = this.cx + hw + 220;
+      const vB = this.cy + (h * 1.15) / this.cz + 420;
 
       if (b.isDrag) {
         const gStart = Math.floor(vL / 180) * 180;
@@ -1850,19 +1869,21 @@ html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var
       c.closePath();
       c.fill();
 
-      // Subterranean craters / rocks
-      const cs = 68;
+      // Organic scattered subterranean rocks & craters (no repetitive vertical columns)
+      const cs = 78;
       const c0 = Math.floor(x0 / cs);
       const c1 = Math.ceil(x1 / cs);
       for (let cx = c0; cx <= c1; cx++) {
-        const px = cx * cs + hashInt(cx, 3) * 44;
-        const gy = ter.groundH(px);
-        for (let r = 0; r < 3; r++) {
-          const py = gy + 34 + r * 52 + hashInt(cx, r + 19) * 30;
+        for (let r = 0; r < 4; r++) {
+          const px = cx * cs + hashInt(cx, r * 31 + 7) * (cs * 1.25);
+          const gy = ter.groundH(px);
+          const py = gy + 28 + hashInt(cx, r * 43 + 19) * 260;
           if (py > vB) continue;
-          const rd = 11 + hashInt(cx, r + 53) * 14;
-          c.fillStyle = b.crat; c.beginPath(); c.arc(px, py, rd, 0, 6.283); c.fill();
-          c.fillStyle = 'rgba(255,255,255,.07)'; c.beginPath(); c.arc(px + 2, py + 2, rd * 0.72, 0, 6.283); c.fill();
+          const rd = 7 + hashInt(cx, r * 59 + 53) * 16;
+          c.fillStyle = b.crat;
+          c.beginPath(); c.ellipse(px, py, rd, rd * (0.72 + hashInt(cx, r + 91) * 0.35), hashInt(cx, r + 11) * 1.5, 0, 6.283); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.06)';
+          c.beginPath(); c.arc(px + rd * 0.16, py + rd * 0.16, rd * 0.58, 0, 6.283); c.fill();
         }
       }
 
@@ -2335,10 +2356,11 @@ html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var
         c.fillStyle = '#1e293b';
         this.rr(c, -46, 2, 16, 6, 3); c.fill(); c.stroke();
         this.rr(c, 30, 2, 16, 6, 3); c.fill(); c.stroke();
+        // Glass windshield & frame
+        c.fillStyle = 'rgba(125,211,252,.55)';
+        c.beginPath(); c.moveTo(15, -10); c.lineTo(25, -24); c.lineTo(22, -10); c.closePath(); c.fill();
         c.strokeStyle = '#090d16'; c.lineWidth = 3.5;
-        c.beginPath(); c.moveTo(16, -10); c.lineTo(24, -24); c.stroke();
-        c.strokeStyle = '#38bdf8'; c.lineWidth = 1.6;
-        c.beginPath(); c.moveTo(17, -11); c.lineTo(23, -22); c.stroke();
+        c.beginPath(); c.moveTo(16, -10); c.lineTo(25, -24); c.stroke();
         c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
         c.beginPath(); c.moveTo(9, -4); c.lineTo(6, -12); c.stroke();
         c.fillStyle = '#fef08a'; c.strokeStyle = '#090d16'; c.lineWidth = 1.6;
