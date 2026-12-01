@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Hill Climb Racing — Web Edition</title>
+<title>Hill Master — 2D Physics Off-Road Racing</title>
 <style>
 :root{
   --bg:#0d1322;
-  --gar1:#131b2e;
-  --gar2:#0c111e;
   --card:#192338;
   --bdr:#090d16;
   --gold:#fbbf24;
@@ -32,10 +30,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 #scr-load{position:absolute;inset:0;z-index:60;background:#38bdf8;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 16px 26px;cursor:pointer}
 #splash-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .load-top{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-start}
-.ver-tag{font-size:12px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35)}
-.load-logo{position:relative;z-index:2;text-align:center;margin-top:6px;line-height:.92}
-.load-logo .l1{font-size:clamp(34px,7vw,58px);font-weight:900;color:#fff;letter-spacing:1.5px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 6px 0 #0f172a}
-.load-logo .l2{font-size:clamp(42px,8.5vw,70px);font-weight:900;color:#fff;letter-spacing:2px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 7px 0 #0f172a}
+.ver-tag{font-size:12px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000;background:rgba(0,0,0,.38);padding:3px 9px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35)}
+.load-logo{position:relative;z-index:2;text-align:center;margin-top:4px;line-height:.92}
+.load-logo .l1{font-size:clamp(36px,7.5vw,62px);font-weight:900;color:#fde047;letter-spacing:2px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 6px 0 #92400e}
+.load-logo .l2{font-size:clamp(42px,8.5vw,70px);font-weight:900;color:#fff;letter-spacing:2.5px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 7px 0 #0f172a}
 .load-bot{position:relative;z-index:2;width:min(420px,84%);display:flex;flex-direction:column;align-items:center;gap:7px}
 .load-bar-outer{width:100%;height:26px;background:#1e293b;border:3px solid #090d16;border-radius:6px;padding:3px;box-shadow:0 5px 0 rgba(0,0,0,.55);overflow:hidden;transform:skewX(-10deg)}
 .load-bar-fill{height:100%;width:0%;background:linear-gradient(180deg,#7dd3fc 0%,#0284c7 55%,#0369a1 100%);border-radius:3px;transition:width .08s linear;box-shadow:inset 0 2px 2px rgba(255,255,255,.65)}
@@ -51,6 +49,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 }
 .m-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .m-cur{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand-chip{background:linear-gradient(135deg,#f59e0b,#dc2626);border:2px solid #000;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:900;letter-spacing:.6px;color:#fff;text-shadow:0 1px 0 #000;box-shadow:0 3px 0 rgba(0,0,0,.6)}
 .mpill{background:rgba(9,13,22,.86);border:2px solid #000;border-radius:7px;padding:3px 9px 3px 5px;display:flex;align-items:center;gap:5px;font-weight:900;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.6)}
 .mico{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0}
 .mico.coin{background:radial-gradient(circle at 35% 35%,#fef08a,#f59e0b 70%,#b45309);border:2px solid #000;color:#78350f;font-size:10px}
@@ -89,7 +88,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .sel-meta{margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:12px;font-weight:800;color:var(--dim)}
 .unlock-cta{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827;border:2.5px solid #000;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000}
 
-/* TUNE PANEL (SCREENSHOT 4 STYLE) */
+/* TUNE PANEL */
 .tune-shell{width:min(760px,98%);display:flex;flex-direction:column;gap:8px;align-items:center}
 .tune-header{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .up-all-btn{background:linear-gradient(180deg,#38bdf8,#0284c7);border:2.5px solid #000;border-radius:8px;padding:5px 13px;color:#fff;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000;display:flex;align-items:center;gap:6px}
@@ -111,7 +110,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .sbtn{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827;border:2px solid #000;border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 #000}
 .sbtn:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
 
-/* BOTTOM 5-TAB FINGERSOFT DOCK */
+/* BOTTOM 5-TAB DOCK */
 .m-dock{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.25fr;gap:6px;padding-top:4px}
 .dtab{
   height:52px;border-radius:8px;border:3px solid #090d16;background:linear-gradient(180deg,#4b5563,#272e3a);
@@ -125,8 +124,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .notice-float{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(220,38,38,.95);border:2px solid #000;color:#fff;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .notice-float.ok{background:rgba(22,163,74,.95)}
 
-/* IN-GAME HUD (SCREENSHOT 5 STYLE) */
+/* IN-GAME HUD */
 #hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:8px 12px 8px;z-index:10}
+#crash-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:35;transition:opacity .18s ease}
+#crash-flash.pop{opacity:.68}
 .htop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .hleft{display:flex;flex-direction:column;gap:4px}
 .fuel-row{display:flex;align-items:center;gap:6px}
@@ -138,7 +139,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .cur-row{display:flex;align-items:center;gap:6px;font-size:16px}
 .timer-row{font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
 
-/* Top-Center Progress Bar (0m -- 400m or Milestone) */
 .prog-bar-wrap{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:min(320px,42vw)}
 .prog-track{width:100%;height:10px;background:rgba(15,23,42,.75);border:2px solid #090d16;border-radius:99px;position:relative;overflow:visible}
 .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:99px}
@@ -152,7 +152,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .pause-sq{width:38px;height:38px;border-radius:8px;border:3px solid #090d16;background:linear-gradient(180deg,#ffffff,#cbd5e1);color:#111827;font-size:15px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #090d16}
 .pause-sq:active{transform:translateY(2px);box-shadow:0 1px 0 #090d16}
 
-/* Drag Race Traffic Light + Banner */
 .drag-overlay{position:absolute;top:52px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:15}
 .drag-banner{font-size:clamp(20px,4vw,30px);letter-spacing:1px;text-align:center}
 .tlight{background:#111827;border:3px solid #000;border-radius:10px;padding:6px 10px;display:flex;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.55)}
@@ -184,7 +183,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .nitro-ico{font-size:19px;z-index:2;filter:drop-shadow(0 2px 0 #0f172a)}
 .nitro-txt{font-size:8px;font-weight:900;color:#fff;text-shadow:0 1px 1px #000;z-index:2}
 
-/* White-bordered RPM & BOOST gauges matching Screenshot 5 */
 .gauges{display:flex;gap:10px;align-items:flex-end}
 .gbox{width:84px;height:78px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(15,23,42,.82),rgba(9,13,22,.94));border:3px solid #fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;box-shadow:0 3px 0 #000}
 .garc{position:absolute;inset:5px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-bottom-color:transparent;border-right-color:#ef4444}
@@ -192,17 +190,25 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .gcap{position:absolute;top:50%;left:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:#e2e8f0;border:2px solid #090d16}
 .gtit{font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;z-index:2}
 
-/* MODALS */
-.modal{position:absolute;inset:0;background:rgba(5,8,16,.8);display:flex;align-items:center;justify-content:center;padding:12px;z-index:45}
-.go-card{width:min(540px,96%);max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#25334d,#121a2b);border:3px solid #090d16;border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.85);display:flex;flex-direction:column;gap:10px}
+/* MODALS + POLAROID CRASH SNAPSHOT */
+.modal{position:absolute;inset:0;background:rgba(5,8,16,.82);display:flex;align-items:center;justify-content:center;padding:12px;z-index:45}
+.go-card{width:min(620px,97%);max-height:94vh;overflow-y:auto;background:linear-gradient(180deg,#25334d,#121a2b);border:3px solid #090d16;border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.85);display:flex;flex-direction:column;gap:10px}
 .go-banner{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#dc2626,#ea580c);border:2.5px solid #090d16;border-radius:10px;padding:8px 12px;box-shadow:0 3px 0 #090d16}
 .go-banner.win{background:linear-gradient(90deg,#16a34a,#0284c7)}
 .go-title{font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 0 #090d16;letter-spacing:.6px}
 .new-rec{background:#fde047;color:#111827;font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;border:2px solid #090d16}
-.go-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
-.go-snap{background:rgba(11,17,30,.75);border:2px solid #090d16;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center}
-.go-dist{font-size:28px;font-weight:900;color:#fff;text-shadow:0 3px 0 #000}
-.go-list{display:flex;flex-direction:column;gap:5px}
+.go-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:stretch}
+.go-snap{background:rgba(11,17,30,.75);border:2px solid #090d16;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:6px;text-align:center}
+.polaroid{
+  position:relative;width:100%;max-width:250px;background:#f8fafc;padding:6px 6px 20px;border-radius:4px;
+  border:2px solid #090d16;box-shadow:0 8px 20px rgba(0,0,0,.65);transform:rotate(-2deg)
+}
+.polaroid img{width:100%;height:132px;object-fit:cover;display:block;border:1.5px solid #0f172a;background:#0f172a}
+.polaroid-cap{position:absolute;bottom:3px;left:0;right:0;font-size:10px;font-weight:900;color:#111827;letter-spacing:.8px;text-align:center}
+.cam-stamp{position:absolute;top:11px;right:11px;background:rgba(220,38,38,.9);color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;border:1.5px solid #000}
+.cam-stamp.win{background:rgba(22,163,74,.92)}
+.go-dist{font-size:24px;font-weight:900;color:#fff;text-shadow:0 3px 0 #000}
+.go-list{display:flex;flex-direction:column;gap:5px;justify-content:center}
 .go-row{background:rgba(11,17,30,.75);border:2px solid #090d16;border-radius:9px;padding:6px 10px;display:flex;justify-content:space-between;font-size:12px;font-weight:800}
 .go-acts{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
 .btn1{background:linear-gradient(180deg,#86efac,#22c55e);color:#052e16;border:2.5px solid #090d16;border-radius:10px;padding:9px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #052e16}
@@ -236,16 +242,17 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 <div id="viewport">
   <div id="stage">
     <canvas id="cv"></canvas>
+    <div id="crash-flash"></div>
 
-    <!-- 1. SPLASH / LOADING SCREEN (SCREENSHOT 1) -->
+    <!-- 1. SPLASH / LOADING SCREEN -->
     <div id="scr-load">
       <canvas id="splash-cv"></canvas>
       <div class="load-top">
-        <div class="ver-tag">1.74.0 (Web)</div>
+        <div class="ver-tag">v2.0 (Web)</div>
         <div class="ver-tag">Tap to Skip</div>
       </div>
       <div class="load-logo">
-        <div class="l1">HILL CLIMB</div>
+        <div class="l1">HILL MASTER</div>
         <div class="l2">RACING</div>
       </div>
       <div class="load-bot">
@@ -254,10 +261,11 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       </div>
     </div>
 
-    <!-- 2. GARAGE / MAIN MENU STUDIO (SCREENSHOTS 2, 3, 4) -->
+    <!-- 2. GARAGE / MAIN MENU STUDIO -->
     <div id="scr-menu" class="hidden">
       <div class="m-top">
         <div class="m-cur">
+          <div class="brand-chip">HILL MASTER</div>
           <div class="mpill"><span class="mico coin">C</span><span id="m-coins">5 000</span></div>
           <div class="mpill"><span class="mico">💎</span><span id="m-gems">20</span></div>
           <div class="mpill"><span class="mico">🎨</span><span id="m-parts">15</span></div>
@@ -273,7 +281,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       </div>
 
       <div class="notice-float hidden" id="m-note"></div>
-
       <div class="m-mid" id="m-mid"></div>
 
       <div class="m-dock">
@@ -285,7 +292,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       </div>
     </div>
 
-    <!-- 3. IN-GAME HUD (SCREENSHOT 5) -->
+    <!-- 3. IN-GAME HUD -->
     <div id="hud" class="hidden">
       <div class="htop">
         <div class="hleft">
@@ -363,7 +370,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       </div>
     </div>
 
-    <!-- GAME OVER / DRAG FINISH MODAL -->
+    <!-- GAME OVER / CRASH SNAPSHOT MODAL -->
     <div class="modal hidden" id="m-over">
       <div class="go-card">
         <div class="go-banner" id="o-ban">
@@ -372,15 +379,22 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         </div>
         <div class="go-grid">
           <div class="go-snap">
-            <div style="font-size:32px" id="o-ico">🚙</div>
-            <div style="font-size:11px;color:var(--dim);font-weight:800" id="o-stg">Countryside</div>
-            <div class="go-dist" id="o-dist">0 m</div>
-            <div style="font-size:11px;color:#fde047;font-weight:900" id="o-best">BEST: 0 m</div>
+            <div class="polaroid">
+              <img id="o-snap-img" alt="Crash Snapshot" />
+              <div class="cam-stamp" id="o-stamp">CRASH CAM</div>
+              <div class="polaroid-cap" id="o-snap-cap">HILL MASTER · 0 m</div>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:10px;justify-content:center">
+              <span class="go-dist" id="o-dist">0 m</span>
+              <span style="font-size:11px;color:#fde047;font-weight:900" id="o-best">BEST: 0 m</span>
+            </div>
           </div>
           <div class="go-list">
+            <div class="go-row"><span>🚙 Vehicle</span><span id="o-veh" style="color:#e2e8f0">Hill Climber</span></div>
+            <div class="go-row"><span>🌍 Stage</span><span id="o-stg" style="color:#93c5fd">Countryside</span></div>
             <div class="go-row"><span>🪙 Coins Collected</span><span id="o-coins" style="color:#fbbf24">+0</span></div>
             <div class="go-row"><span>🌀 Stunts &amp; Flips</span><span id="o-trks" style="color:#4ade80">+0</span></div>
-            <div class="go-row"><span>🏁 Stage / Distance Bonus</span><span id="o-dbon" style="color:#a7f3d0">+0</span></div>
+            <div class="go-row"><span>🏁 Stage Bonus</span><span id="o-dbon" style="color:#a7f3d0">+0</span></div>
             <div class="go-row"><span>💎 Gems Found</span><span id="o-gems" style="color:#38bdf8">+0</span></div>
             <div class="go-row" style="border-color:#fbbf24"><span>TOTAL COINS EARNED</span><span id="o-tot" style="color:#fde68a">+0</span></div>
           </div>
@@ -405,7 +419,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       </div>
     </div>
 
-    <!-- GENERIC SUB-MODAL (PAINT / TASKS / TROPHIES / SETTINGS) -->
+    <!-- SUB-MODAL (PAINT / TASKS / TROPHIES / SETTINGS) -->
     <div class="modal hidden" id="m-sub">
       <div class="go-card" style="max-width:560px">
         <div class="go-banner win">
@@ -441,6 +455,14 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     return (hashInt(i0, s) * 2 - 1) * (1 - u) + (hashInt(i0 + 1, s) * 2 - 1) * u;
   };
 
+  function shadeColor(hex, pct) {
+    const n = parseInt((hex || '#dc2626').replace('#', ''), 16);
+    const r = clamp(((n >> 16) & 255) + Math.round(255 * pct), 0, 255);
+    const g = clamp(((n >> 8) & 255) + Math.round(255 * pct), 0, 255);
+    const b = clamp((n & 255) + Math.round(255 * pct), 0, 255);
+    return `rgb(${r},${g},${b})`;
+  }
+
   const PAINTS = [
     { id: 'default', name: 'Factory Paint', hex: null },
     { id: 'crimson', name: 'Crimson Red', hex: '#dc2626' },
@@ -464,7 +486,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
   const BIOMES = {
     countryside: {
       id: 'countryside', name: 'Countryside', icon: '🌲', badge: '',
-      desc: 'Sunny rolling hills & wooden bridges', cost: 0, g: 430, grip: 1.06, drag: 0.08, hs: 1.0,
+      desc: 'Sunny rolling hills & wooden bridges', cost: 0, g: 430, grip: 1.08, drag: 0.06, hs: 1.0,
       sky: ['#60a5fa', '#bae6fd', '#e0f2fe'], sun: '#fef08a', glow: 'rgba(254,240,138,.45)',
       mts: ['#6497b1', '#4b7e99', '#356680'], top: '#65a30d', fill: '#84cc16',
       d1: '#7a5a3a', d2: '#3f2814', crat: '#5c4024', dust: 'rgba(130,95,60,.72)',
@@ -472,7 +494,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     },
     fingersports: {
       id: 'fingersports', name: 'Fingersports', icon: '🏁', badge: 'DRAG 400M',
-      desc: '400m Drag Race stadium with traffic lights & stopwatch!', cost: 0, g: 435, grip: 1.12, drag: 0.075, hs: 0.25,
+      desc: '400m Drag Race stadium with traffic lights & stopwatch!', cost: 0, g: 435, grip: 1.15, drag: 0.055, hs: 0.25,
       sky: ['#7dd3fc', '#bae6fd', '#e0f2fe'], sun: '#ffffff', glow: 'rgba(255,255,255,.35)',
       mts: ['#94a3b8', '#64748b', '#475569'], top: '#38bdf8', fill: '#bae6fd',
       d1: '#64748b', d2: '#1e293b', crat: '#475569', dust: 'rgba(226,232,240,.85)',
@@ -480,7 +502,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     },
     mountain: {
       id: 'mountain', name: 'Mountain', icon: '⛰️', badge: 'DAILY EVENT',
-      desc: 'Daily Event Challenge — climb 1200m rocky peaks!', cost: 0, g: 435, grip: 0.96, drag: 0.085, hs: 1.32,
+      desc: 'Daily Event Challenge — climb 1200m rocky peaks!', cost: 0, g: 435, grip: 0.98, drag: 0.065, hs: 1.32,
       sky: ['#334155', '#64748b', '#cbd5e1'], sun: '#fef3c7', glow: 'rgba(253,224,71,.3)',
       mts: ['#475569', '#334155', '#1e293b'], top: '#94a3b8', fill: '#cbd5e1',
       d1: '#57534e', d2: '#292524', crat: '#44403c', dust: 'rgba(168,162,158,.75)',
@@ -488,7 +510,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     },
     desert: {
       id: 'desert', name: 'Desert', icon: '🏜️', badge: '',
-      desc: 'Sweeping golden dunes & sand drifting', cost: 800, g: 445, grip: 0.84, drag: 0.09, hs: 1.18,
+      desc: 'Sweeping golden dunes & sand drifting', cost: 800, g: 445, grip: 0.86, drag: 0.07, hs: 1.18,
       sky: ['#d97706', '#fbbf24', '#fef3c7'], sun: '#fffbeb', glow: 'rgba(251,146,60,.45)',
       mts: ['#c2410c', '#9a3412', '#7c2d12'], top: '#f59e0b', fill: '#fbbf24',
       d1: '#b45309', d2: '#652b05', crat: '#92400e', dust: 'rgba(245,180,95,.75)',
@@ -496,7 +518,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     },
     arctic: {
       id: 'arctic', name: 'Arctic', icon: '❄️', badge: '',
-      desc: 'Slippery ice crests, aurora sky & snow', cost: 1800, g: 430, grip: 0.71, drag: 0.08, hs: 1.15,
+      desc: 'Slippery ice crests, aurora sky & snow', cost: 1800, g: 430, grip: 0.74, drag: 0.06, hs: 1.15,
       sky: ['#020617', '#0f172a', '#1e3a5f'], sun: '#e0f2fe', glow: 'rgba(56,189,248,.38)',
       mts: ['#1e293b', '#334155', '#475569'], top: '#cbd5e1', fill: '#f8fafc',
       d1: '#475569', d2: '#1e293b', crat: '#334155', dust: 'rgba(226,232,240,.82)',
@@ -504,7 +526,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     },
     moon: {
       id: 'moon', name: 'Moon', icon: '🌙', badge: '',
-      desc: '0.38x low gravity craters for massive flips!', cost: 3000, g: 165, grip: 0.9, drag: 0.015, hs: 1.28,
+      desc: '0.38x low gravity craters for massive flips!', cost: 3000, g: 165, grip: 0.92, drag: 0.015, hs: 1.28,
       sky: ['#02040a', '#090d1a', '#171f36'], sun: '#e2e8f0', glow: 'rgba(148,163,184,.25)',
       mts: ['#1f2937', '#111827', '#0b0f19'], top: '#94a3b8', fill: '#cbd5e1',
       d1: '#4b5563', d2: '#1f2937', crat: '#374151', dust: 'rgba(180,190,205,.75)',
@@ -512,7 +534,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     },
     dimensions: {
       id: 'dimensions', name: 'Dimensions', icon: '🌀', badge: 'NEW!',
-      desc: 'Alien gravity waves, glowing flora & wild jumps', cost: 4200, g: 310, grip: 0.96, drag: 0.045, hs: 1.24,
+      desc: 'Alien gravity waves, glowing flora & wild jumps', cost: 4200, g: 310, grip: 0.98, drag: 0.04, hs: 1.24,
       sky: ['#1e1b4b', '#581c87', '#d97706'], sun: '#fde047', glow: 'rgba(217,70,239,.45)',
       mts: ['#4c1d95', '#3b0764', '#1e1b4b'], top: '#a855f7', fill: '#c084fc',
       d1: '#4c1d95', d2: '#1e1b4b', crat: '#6b21a8', dust: 'rgba(192,132,252,.78)',
@@ -523,87 +545,86 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
   const VEHICLES = {
     car: {
       id: 'car', name: 'Hill Climber', icon: '🚙',
-      desc: 'Classic red 4x4 open-top jeep with rear antenna',
-      cost: 0, mass: 115, I: 58000, mode: '4wd', R: 16,
-      rm: { x: -38, y: 2, sx: -0.1, sy: 0.995 }, fm: { x: 38, y: 2, sx: 0.1, sy: 0.995 },
-      rest: 15, minE: 3, maxE: 23, k: 5200, c: 460, trq: 215000, maxW: 36, airT: 310000,
-      fuel: 100, fb: 1.4, ft: 1.9, jet: 0, pitch: 1.0, gripMult: 1.0, roofProtect: 0,
-      col: '#dc2626', acc: '#f8fafc', head: { x: -6, y: -24, r: 9.5 },
-      hull: [{ x: -45, y: 8 }, { x: -45, y: -12 }, { x: -18, y: -30 }, { x: 10, y: -28 }, { x: 24, y: -12 }, { x: 46, y: -7 }, { x: 46, y: 8 }, { x: 0, y: 12 }]
+      desc: 'Classic 4x4 open-top jeep with roll-cage & whip antenna',
+      cost: 0, mass: 118, I: 64000, mode: '4wd', R: 16,
+      rm: { x: -38, y: 3, sx: -0.08, sy: 0.996 }, fm: { x: 38, y: 3, sx: 0.08, sy: 0.996 },
+      rest: 15, minE: 4, maxE: 24, k: 4900, c: 560, trq: 195000, maxW: 38, airT: 230000, maxAirOmg: 5.2,
+      fuel: 100, fb: 1.35, ft: 1.85, jet: 0, pitch: 1.0, gripMult: 1.04, roofProtect: 0,
+      col: '#dc2626', acc: '#f8fafc', head: { x: -6, y: -25, r: 9.5 },
+      hull: [{ x: -46, y: 8 }, { x: -45, y: -12 }, { x: -24, y: -32 }, { x: 10, y: -29 }, { x: 25, y: -12 }, { x: 47, y: -7 }, { x: 47, y: 8 }, { x: 0, y: 12 }]
     },
     bike: {
       id: 'bike', name: 'Motocross Bike', icon: '🏍️',
-      desc: 'Lightweight RWD stunt bike — ultra-fast flips!',
-      cost: 1500, mass: 72, I: 31000, mode: 'rwd', R: 15,
-      rm: { x: -34, y: 2, sx: -0.18, sy: 0.983 }, fm: { x: 35, y: 1, sx: 0.28, sy: 0.96 },
-      rest: 14, minE: 3, maxE: 22, k: 3900, c: 320, trq: 275000, maxW: 43, airT: 220000,
-      fuel: 88, fb: 1.3, ft: 1.75, jet: 0, pitch: 1.48, gripMult: 1.02, roofProtect: 0,
-      col: '#2563eb', acc: '#facc15', head: { x: -4, y: -27, r: 9.5 },
-      hull: [{ x: -36, y: 6 }, { x: -24, y: -14 }, { x: -4, y: -20 }, { x: 22, y: -16 }, { x: 34, y: 4 }, { x: 0, y: 10 }]
+      desc: 'Lightweight RWD stunt bike — nimble air flips & wheelies!',
+      cost: 1500, mass: 76, I: 34000, mode: 'rwd', R: 15,
+      rm: { x: -34, y: 3, sx: -0.15, sy: 0.988 }, fm: { x: 35, y: 2, sx: 0.24, sy: 0.97 },
+      rest: 14, minE: 4, maxE: 23, k: 3700, c: 410, trq: 225000, maxW: 44, airT: 195000, maxAirOmg: 6.4,
+      fuel: 88, fb: 1.25, ft: 1.7, jet: 0, pitch: 1.48, gripMult: 1.06, roofProtect: 0,
+      col: '#2563eb', acc: '#facc15', head: { x: -3, y: -28, r: 9.5 },
+      hull: [{ x: -36, y: 6 }, { x: -24, y: -14 }, { x: -4, y: -21 }, { x: 22, y: -16 }, { x: 34, y: 4 }, { x: 0, y: 10 }]
     },
     automobile: {
       id: 'automobile', name: 'Automobile', icon: '🚘',
-      desc: 'Antique spoked-wheel horseless carriage with canopy',
-      cost: 2800, mass: 108, I: 54000, mode: 'rwd', R: 18,
-      rm: { x: -36, y: 1, sx: -0.08, sy: 0.996 }, fm: { x: 36, y: 1, sx: 0.08, sy: 0.996 },
-      rest: 16, minE: 4, maxE: 24, k: 4700, c: 420, trq: 245000, maxW: 38, airT: 280000,
-      fuel: 105, fb: 1.35, ft: 1.85, jet: 0, pitch: 0.92, gripMult: 1.04, roofProtect: 1,
+      desc: 'Vintage spoked-wheel horseless carriage with brass trim',
+      cost: 2800, mass: 112, I: 60000, mode: 'rwd', R: 18,
+      rm: { x: -36, y: 2, sx: -0.06, sy: 0.998 }, fm: { x: 36, y: 2, sx: 0.06, sy: 0.998 },
+      rest: 16, minE: 4, maxE: 25, k: 4500, c: 520, trq: 210000, maxW: 39, airT: 215000, maxAirOmg: 4.8,
+      fuel: 105, fb: 1.3, ft: 1.8, jet: 0, pitch: 0.92, gripMult: 1.05, roofProtect: 1,
       col: '#15803d', acc: '#fbbf24', head: { x: -8, y: -33, r: 9.5 },
-      hull: [{ x: -44, y: 7 }, { x: -42, y: -18 }, { x: -20, y: -38 }, { x: 14, y: -38 }, { x: 26, y: -14 }, { x: 44, y: -8 }, { x: 44, y: 7 }, { x: 0, y: 11 }]
+      hull: [{ x: -44, y: 7 }, { x: -42, y: -18 }, { x: -20, y: -39 }, { x: 14, y: -39 }, { x: 26, y: -14 }, { x: 44, y: -8 }, { x: 44, y: 7 }, { x: 0, y: 11 }]
     },
     truck: {
       id: 'truck', name: 'Cargo Truck', icon: '🚚',
-      desc: 'Heavy 4x4 hauler with massive climbing torque',
-      cost: 3600, mass: 152, I: 88000, mode: '4wd', R: 19,
-      rm: { x: -46, y: 2, sx: -0.08, sy: 0.996 }, fm: { x: 46, y: 2, sx: 0.08, sy: 0.996 },
-      rest: 17, minE: 4, maxE: 27, k: 7100, c: 640, trq: 365000, maxW: 32, airT: 380000,
-      fuel: 125, fb: 1.5, ft: 2.0, jet: 0, pitch: 0.78, gripMult: 1.06, roofProtect: 1,
+      desc: 'Heavy 4x4 hauler with twin stacks & massive torque',
+      cost: 3600, mass: 156, I: 96000, mode: '4wd', R: 19,
+      rm: { x: -46, y: 3, sx: -0.07, sy: 0.997 }, fm: { x: 46, y: 3, sx: 0.07, sy: 0.997 },
+      rest: 17, minE: 4, maxE: 27, k: 6700, c: 760, trq: 320000, maxW: 34, airT: 290000, maxAirOmg: 4.3,
+      fuel: 125, fb: 1.45, ft: 1.95, jet: 0, pitch: 0.78, gripMult: 1.08, roofProtect: 1,
       col: '#0284c7', acc: '#fde047', head: { x: 14, y: -29, r: 9.5 },
-      hull: [{ x: -55, y: 8 }, { x: -55, y: -22 }, { x: -10, y: -22 }, { x: -6, y: -35 }, { x: 26, y: -35 }, { x: 36, y: -14 }, { x: 54, y: -8 }, { x: 54, y: 8 }, { x: 0, y: 12 }]
+      hull: [{ x: -55, y: 8 }, { x: -55, y: -24 }, { x: -10, y: -22 }, { x: -6, y: -36 }, { x: 26, y: -36 }, { x: 36, y: -14 }, { x: 54, y: -8 }, { x: 54, y: 8 }, { x: 0, y: 12 }]
     },
     bus: {
       id: 'bus', name: 'Tour Bus', icon: '🚌',
       desc: 'Long-wheelbase air-ride coach with huge fuel tank',
-      cost: 4400, mass: 168, I: 108000, mode: '4wd', R: 17,
-      rm: { x: -54, y: 2, sx: -0.07, sy: 0.997 }, fm: { x: 54, y: 2, sx: 0.07, sy: 0.997 },
-      rest: 16, minE: 4, maxE: 26, k: 7600, c: 720, trq: 385000, maxW: 33, airT: 390000,
-      fuel: 132, fb: 1.55, ft: 2.0, jet: 0, pitch: 0.68, gripMult: 1.04, roofProtect: 1,
+      cost: 4400, mass: 172, I: 118000, mode: '4wd', R: 17,
+      rm: { x: -54, y: 3, sx: -0.06, sy: 0.998 }, fm: { x: 54, y: 3, sx: 0.06, sy: 0.998 },
+      rest: 16, minE: 4, maxE: 26, k: 7200, c: 820, trq: 345000, maxW: 35, airT: 310000, maxAirOmg: 3.9,
+      fuel: 132, fb: 1.5, ft: 1.95, jet: 0, pitch: 0.68, gripMult: 1.06, roofProtect: 1,
       col: '#eab308', acc: '#1e293b', head: { x: 30, y: -26, r: 9 },
-      hull: [{ x: -64, y: 8 }, { x: -64, y: -33 }, { x: 52, y: -33 }, { x: 64, y: -15 }, { x: 64, y: 8 }, { x: 0, y: 12 }]
+      hull: [{ x: -64, y: 8 }, { x: -64, y: -34 }, { x: 52, y: -34 }, { x: 64, y: -15 }, { x: 64, y: 8 }, { x: 0, y: 12 }]
     },
     monster: {
       id: 'monster', name: 'Monster Truck', icon: '🛻',
-      desc: 'Giant tires & long-travel shocks crush steep hills',
-      cost: 5600, mass: 165, I: 98000, mode: '4wd', R: 23,
-      rm: { x: -46, y: 2, sx: -0.08, sy: 0.996 }, fm: { x: 46, y: 2, sx: 0.08, sy: 0.996 },
-      rest: 18, minE: 4, maxE: 29, k: 7600, c: 690, trq: 455000, maxW: 32, airT: 480000,
-      fuel: 118, fb: 1.6, ft: 2.1, jet: 0, pitch: 0.72, gripMult: 1.12, roofProtect: 0,
-      col: '#7c3aed', acc: '#22d3ee', head: { x: -6, y: -30, r: 10 },
-      hull: [{ x: -50, y: 8 }, { x: -48, y: -16 }, { x: -22, y: -36 }, { x: 14, y: -35 }, { x: 30, y: -16 }, { x: 52, y: -10 }, { x: 52, y: 8 }, { x: 0, y: 13 }]
+      desc: 'Beadlock monster tires & long-travel shocks crush hills',
+      cost: 5600, mass: 168, I: 106000, mode: '4wd', R: 23,
+      rm: { x: -46, y: 3, sx: -0.07, sy: 0.997 }, fm: { x: 46, y: 3, sx: 0.07, sy: 0.997 },
+      rest: 18, minE: 5, maxE: 30, k: 7300, c: 820, trq: 395000, maxW: 34, airT: 360000, maxAirOmg: 4.5,
+      fuel: 118, fb: 1.55, ft: 2.05, jet: 0, pitch: 0.72, gripMult: 1.15, roofProtect: 0,
+      col: '#7c3aed', acc: '#22d3ee', head: { x: -6, y: -31, r: 10 },
+      hull: [{ x: -50, y: 8 }, { x: -48, y: -16 }, { x: -22, y: -37 }, { x: 14, y: -36 }, { x: 30, y: -16 }, { x: 52, y: -10 }, { x: 52, y: 8 }, { x: 0, y: 13 }]
     },
     tank: {
       id: 'tank', name: 'Battle Tank', icon: '🪖',
-      desc: 'Armored caterpillar tracks — unmatched grip & torque!',
-      cost: 7000, mass: 205, I: 132000, mode: '4wd', R: 15,
-      rm: { x: -45, y: 4, sx: -0.05, sy: 0.998 }, fm: { x: 45, y: 4, sx: 0.05, sy: 0.998 },
-      rest: 14, minE: 4, maxE: 22, k: 9200, c: 860, trq: 560000, maxW: 26, airT: 330000,
-      fuel: 145, fb: 1.7, ft: 2.2, jet: 0, pitch: 0.56, gripMult: 1.32, roofProtect: 1,
-      col: '#4d7c0f', acc: '#a3e635', head: { x: -4, y: -34, r: 9 },
-      hull: [{ x: -56, y: 6 }, { x: -52, y: -16 }, { x: -25, y: -20 }, { x: -18, y: -35 }, { x: 18, y: -35 }, { x: 26, y: -18 }, { x: 54, y: -12 }, { x: 56, y: 6 }, { x: 0, y: 10 }]
+      desc: 'Armored caterpillar tracks — unstoppable slope climb!',
+      cost: 7000, mass: 205, I: 145000, mode: '4wd', R: 15,
+      rm: { x: -45, y: 4, sx: -0.04, sy: 0.999 }, fm: { x: 45, y: 4, sx: 0.04, sy: 0.999 },
+      rest: 14, minE: 4, maxE: 22, k: 8800, c: 960, trq: 485000, maxW: 27, airT: 260000, maxAirOmg: 3.4,
+      fuel: 145, fb: 1.65, ft: 2.15, jet: 0, pitch: 0.56, gripMult: 1.35, roofProtect: 1,
+      col: '#4d7c0f', acc: '#a3e635', head: { x: -4, y: -35, r: 9 },
+      hull: [{ x: -56, y: 6 }, { x: -52, y: -16 }, { x: -25, y: -20 }, { x: -18, y: -36 }, { x: 18, y: -36 }, { x: 26, y: -18 }, { x: 54, y: -12 }, { x: 56, y: 6 }, { x: 0, y: 10 }]
     },
     rocket: {
       id: 'rocket', name: 'Jet Rocket', icon: '🚀',
-      desc: 'Afterburner thruster blasts straight up steep cliffs!',
-      cost: 9000, mass: 105, I: 56000, mode: '4wd', R: 16,
-      rm: { x: -42, y: 2, sx: -0.08, sy: 0.996 }, fm: { x: 42, y: 2, sx: 0.08, sy: 0.996 },
-      rest: 14, minE: 3, maxE: 22, k: 5200, c: 460, trq: 295000, maxW: 52, airT: 310000,
-      fuel: 112, fb: 1.45, ft: 2.35, jet: 39000, pitch: 1.25, gripMult: 1.0, roofProtect: 0,
-      col: '#e11d48', acc: '#38bdf8', head: { x: 2, y: -23, r: 9 },
-      hull: [{ x: -50, y: 6 }, { x: -50, y: -14 }, { x: -16, y: -22 }, { x: 14, y: -24 }, { x: 54, y: -2 }, { x: 54, y: 6 }, { x: 0, y: 10 }]
+      desc: 'Supersonic afterburner blasts up sheer cliffs!',
+      cost: 9000, mass: 108, I: 62000, mode: '4wd', R: 16,
+      rm: { x: -42, y: 2, sx: -0.07, sy: 0.997 }, fm: { x: 42, y: 2, sx: 0.07, sy: 0.997 },
+      rest: 14, minE: 4, maxE: 22, k: 4900, c: 550, trq: 260000, maxW: 52, airT: 245000, maxAirOmg: 5.4,
+      fuel: 112, fb: 1.4, ft: 2.3, jet: 38000, pitch: 1.25, gripMult: 1.02, roofProtect: 0,
+      col: '#e11d48', acc: '#38bdf8', head: { x: 2, y: -24, r: 9 },
+      hull: [{ x: -50, y: 6 }, { x: -50, y: -14 }, { x: -16, y: -23 }, { x: 14, y: -25 }, { x: 54, y: -2 }, { x: 54, y: 6 }, { x: 0, y: 10 }]
     }
   };
 
-  /* Screenshot 4 Tune Specs: 1/13, 1/14, 1/16, 1/10 */
   const UPGS = [
     { id: 'engine', name: 'ENGINE', max: 13, base: 350, svg: '<svg viewBox="0 0 64 64" width="52" height="52"><g stroke="#0f172a" stroke-width="3" stroke-linejoin="round"><rect x="11" y="14" width="16" height="14" rx="2" fill="#94a3b8" transform="rotate(-18 19 21)"/><rect x="37" y="14" width="16" height="14" rx="2" fill="#94a3b8" transform="rotate(18 45 21)"/><path d="M19 27 L29 44 M45 27 L35 44" stroke="#cbd5e1" stroke-width="6"/><circle cx="32" cy="46" r="10" fill="#64748b"/><circle cx="32" cy="46" r="4" fill="#e2e8f0"/></g></svg>' },
     { id: 'suspension', name: 'SUSPENSION', max: 14, base: 320, svg: '<svg viewBox="0 0 64 64" width="52" height="52"><g transform="rotate(35 32 32)" stroke="#0f172a" stroke-width="3"><rect x="27" y="6" width="10" height="52" rx="4" fill="#cbd5e1"/><path d="M21 18 L43 22 L21 27 L43 32 L21 37 L43 42 L21 46" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="10" r="5" fill="#94a3b8"/><circle cx="32" cy="54" r="5" fill="#94a3b8"/></g></svg>' },
@@ -611,7 +632,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     { id: 'awd', name: '4WD', max: 10, base: 400, svg: '<svg viewBox="0 0 64 64" width="52" height="52"><g stroke="#0f172a" stroke-width="3" stroke-linecap="round"><line x1="16" y1="18" x2="48" y2="30" stroke="#94a3b8" stroke-width="5"/><line x1="16" y1="38" x2="48" y2="50" stroke="#94a3b8" stroke-width="5"/><line x1="32" y1="24" x2="32" y2="44" stroke="#cbd5e1" stroke-width="5"/><circle cx="32" cy="34" r="5" fill="#ef4444"/><rect x="11" y="12" width="8" height="12" rx="2" fill="#64748b"/><rect x="45" y="24" width="8" height="12" rx="2" fill="#64748b"/><rect x="11" y="32" width="8" height="12" rx="2" fill="#64748b"/><rect x="45" y="44" width="8" height="12" rx="2" fill="#64748b"/></g></svg>' }
   ];
 
-  const upgCost = (d, l) => (l >= d.max ? null : Math.round(d.base * Math.pow(1.42, l - 1) / 50) * 50);
+  const upgCost = (d, l) => (l >= d.max ? null : Math.round((d.base * Math.pow(1.42, l - 1)) / 50) * 50);
 
   function getSpec(vid, u = {}, paintHex = null) {
     const b = VEHICLES[vid] || VEHICLES.car;
@@ -625,8 +646,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       trq: b.trq * (1 + (eng - 1) * 0.085),
       maxW: b.maxW * (1 + (eng - 1) * 0.045),
       jet: b.jet * (1 + (eng - 1) * 0.07),
-      k: b.k * (1 + (sus - 1) * 0.055),
-      c: b.c * (1 + (sus - 1) * 0.075),
+      k: b.k * (1 + (sus - 1) * 0.05),
+      c: b.c * (1 + (sus - 1) * 0.07),
       airT: b.airT * (1 + (sus - 1) * 0.03),
       gripB: b.gripMult * (1 + (tir - 1) * 0.065),
       frontSplit: b.mode === '4wd' ? 0.85 + (awd - 1) * 0.035 : (awd - 1) * 0.06,
@@ -655,10 +676,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     rawH(x) {
       if (x <= 180) return 360 - Math.max(0, -x - 120) * 0.45;
       if (this.biome.isDrag) {
-        // Fingersports 400m Drag Race: fast slightly undulating ice track with speed bumps near end
         const dm = Math.max(0, (x - 180) / PX_PER_M);
-        const ripple = Math.sin(x * 0.014) * 6 + sNoise(x, 220, this.seed + 5) * 9 * Math.min(1, dm / 80);
-        return 360 + ripple;
+        return 360 + Math.sin(x * 0.014) * 5 + sNoise(x, 220, this.seed + 5) * 8 * Math.min(1, dm / 80);
       }
 
       const dm = Math.max(0, (x - 180) / PX_PER_M);
@@ -680,7 +699,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       } else if (this.biome.id === 'moon') {
         shape = shape * 0.72 + Math.pow(Math.sin(x * 0.0055), 2) * 58 - 29;
       } else if (this.biome.id === 'mountain') {
-        shape = shape * 1.05 - dm * 0.14; // steadily climbs uphill!
+        shape = shape * 1.05 - dm * 0.14;
       } else if (this.biome.id === 'dimensions') {
         shape = shape * 0.82 + Math.sin(x * 0.011) * 44;
       }
@@ -806,17 +825,18 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     }
   }
 
+  /* Refined 2D Vehicle Physics: smooth damped suspension, wheelie reaction torque, controllable air pitch, accurate crash physics */
   class CarPhysics {
     constructor(spec, sx = 120, ter = null) {
       this.spec = spec;
       const gy = ter ? ter.getH(sx) : 360;
       this.x = sx;
-      this.y = gy - spec.rest - spec.R - 8;
+      this.y = gy - spec.rest - spec.R - 6;
       this.vx = 0;
       this.vy = 0;
       this.ang = 0;
       this.omg = 0;
-      const mk = (m) => ({ m, ext: spec.rest - 4, ev: 0, wa: 0, wo: 0, g: 0, wg: 0, cx: 0, cy: 0, wx: 0, wy: 0, slip: 0 });
+      const mk = (m) => ({ m, ext: spec.rest - 2, ev: 0, wa: 0, wo: 0, g: 0, wg: 0, cx: 0, cy: 0, wx: 0, wy: 0, slip: 0 });
       this.rear = mk(spec.rm);
       this.front = mk(spec.fm);
       this.fuel = spec.fuel;
@@ -845,20 +865,22 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
     step(fdt, inp, ter, lockedStart = false) {
       this.ev.length = 0;
+      const dtC = Math.min(fdt, 0.033);
+      const dt = dtC / 6;
+
       if (this.crashed) {
+        // Continue passive rigid-body settle after crash so the flipped car lands realistically on the hill!
         this.rpm *= 0.92;
         this.boosting = 0;
+        for (let s = 0; s < 6; s++) this.sub(dt, 0, false, ter, true);
         return;
       }
 
-      const dtC = Math.min(fdt, 0.033);
-      const dt = dtC / 6;
       const hasF = this.fuel > 0;
       const effInp = lockedStart ? { gas: 0, brake: 0, boost: 0 } : inp;
       const thr = effInp.gas ? 1 : effInp.brake ? -1 : 0;
 
       if (lockedStart && inp.gas) {
-        // Rev engine on starting line during red/yellow lights!
         this.rpm += (0.92 - this.rpm) * 0.2;
       }
 
@@ -887,20 +909,20 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       let hullHit = 0;
 
       for (let s = 0; s < 6; s++) {
-        const res = this.sub(dt, thr, hasF, ter);
+        const res = this.sub(dt, thr, hasF, ter, false);
         if (res.imp > maxImp) maxImp = res.imp;
         if (res.hull) hullHit = 1;
         if (this.crashed) break;
       }
 
-      if (!prevG && (this.rear.g || this.front.g) && maxImp > 90) {
-        this.ev.push({ t: 'land', int: clamp((maxImp - 90) / 360, 0.15, 1) });
+      if (!prevG && (this.rear.g || this.front.g) && maxImp > 95) {
+        this.ev.push({ t: 'land', int: clamp((maxImp - 95) / 360, 0.15, 1) });
       }
       if (this.x > this.maxX) this.maxX = this.x;
 
-      if (!this.crashed && hullHit && Math.abs(normAng(this.ang)) > 1.8 && Math.hypot(this.vx, this.vy) < 58) {
+      if (!this.crashed && hullHit && Math.abs(normAng(this.ang)) > 1.8 && Math.hypot(this.vx, this.vy) < 62) {
         this.rollT += dtC;
-        if (this.rollT > 0.85) {
+        if (this.rollT > 0.72) {
           this.crashed = 1;
           this.why = 'DRIVER DOWN!';
           this.ev.push({ t: 'crash', why: this.why });
@@ -948,22 +970,26 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       this.lean += this.leanV * dtC;
     }
 
-    sub(dt, thr, hasF, ter) {
+    sub(dt, thr, hasF, ter, passiveOnly) {
       const sp = this.spec;
       const bi = ter.biome;
       const c = Math.cos(this.ang);
       const s = Math.sin(this.ang);
       const localG = bi.id === 'dimensions' ? bi.g * (1 + Math.sin(this.x * 0.002) * 0.24) : bi.g;
-      let fx = -this.vx * bi.drag * sp.mass * 0.12;
-      let fy = sp.mass * localG - this.vy * bi.drag * sp.mass * 0.12;
-      let trq = -this.omg * sp.I * 0.08;
+
+      let fx = -this.vx * bi.drag * sp.mass * 0.14;
+      let fy = sp.mass * localG - this.vy * bi.drag * sp.mass * 0.14;
+      const airDamp = (!this.rear.g && !this.front.g) ? 1.55 : 0.65;
+      let trq = -this.omg * sp.I * airDamp;
       let imp = 0;
       let hull = 0;
 
-      const jetThrust = (sp.jet && thr > 0 && hasF ? sp.jet : 0) + (this.boosting ? 44000 : 0);
-      if (jetThrust) {
-        fx += c * jetThrust;
-        fy += s * jetThrust;
+      if (!passiveOnly) {
+        const jetThrust = (sp.jet && thr > 0 && hasF ? sp.jet : 0) + (this.boosting ? 44000 : 0);
+        if (jetThrust) {
+          fx += c * jetThrust;
+          fy += s * jetThrust;
+        }
       }
 
       const ws = [
@@ -979,7 +1005,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         const sy = m.sx * s + m.sy * c;
 
         const sf = sp.k * (sp.rest - w.ext) - sp.c * w.ev;
-        w.ev = clamp(w.ev + (sf / 14 + localG * sy) * dt, -520, 520);
+        w.ev = clamp(w.ev + (sf / 16 + localG * sy) * dt, -360, 360);
         w.ext += w.ev * dt;
         if (w.ext > sp.maxE) { w.ext = sp.maxE; if (w.ev > 0) w.ev = 0; }
         if (w.ext < sp.minE) { w.ext = sp.minE; if (w.ev < 0) w.ev = 0; }
@@ -1004,10 +1030,9 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
         if (mpy > 0) {
           const sf2 = ter.surf(bx);
-          const al = Math.max(0.3, -(sx * sf2.nx + sy * sf2.ny));
-          const pe = w.ext;
+          const al = Math.max(0.35, -(sx * sf2.nx + sy * sf2.ny));
           w.ext -= (mpy * Math.max(0.35, -sf2.ny)) / al;
-          w.ev = w.ev * 0.4 + clamp((w.ext - pe) / dt, -420, 120) * 0.6;
+
           let ex = 0;
           if (w.ext < sp.minE) {
             ex = (sp.minE - w.ext) * al;
@@ -1027,13 +1052,17 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           const vn = vpx * sf2.nx + vpy * sf2.ny;
           const vt = vpx * sf2.tx + vpy * sf2.ty;
 
-          if (!w.wg && vn < -70) imp = Math.max(imp, -vn);
+          // Smooth strut damping velocity from actual relative normal speed (prevents bumpy micro-jitter!)
+          const relStrutV = vpx * sx + vpy * sy;
+          w.ev = w.ev * 0.78 + clamp(-relStrutV, -280, 180) * 0.22;
+
+          if (!w.wg && vn < -75) imp = Math.max(imp, -vn);
 
           if (ex > 0) {
-            this.x += sf2.nx * ex * 0.9;
-            this.y += sf2.ny * ex * 0.9;
+            this.x += sf2.nx * ex * 0.85;
+            this.y += sf2.ny * ex * 0.85;
             if (vn < 0) {
-              const bi2 = -vn * 0.45;
+              const bi2 = -vn * 0.35;
               this.vx += sf2.nx * bi2;
               this.vy += sf2.ny * bi2;
             }
@@ -1046,42 +1075,45 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           fy += cfy;
           trq += (mx - this.x) * cfy - (my - this.y) * cfx;
 
-          const fn = Math.max(0, asf * al + ex * 4200);
+          const fn = Math.max(0, asf * al + ex * 3800);
           const sv = w.wo * sp.R - vt;
           w.slip = sv;
           const mf = fn * bi.grip * sp.gripB;
-          const tf = clamp(sv * 1600, -mf, mf);
+          const tf = clamp(sv * 360, -mf, mf);
           fx += sf2.tx * tf;
           fy += sf2.ty * tf;
           trq += rx * (sf2.ty * tf) - ry * (sf2.tx * tf);
 
           let wt = -tf * sp.R;
-          if ((thr > 0 || this.boosting) && hasF && drv > 0.01) {
+          if (!passiveOnly && (thr > 0 || this.boosting) && hasF && drv > 0.01) {
             const sr = clamp(w.wo / sp.maxW, -0.5, 1);
-            wt += sp.trq * drv * (this.boosting ? 1.35 : thr) * Math.max(0, 1 - sr * sr * 0.85);
-          } else if (thr < 0) {
-            if (w.wo > 1.2) wt -= sp.trq * 1.35;
+            const driveT = sp.trq * drv * (this.boosting ? 1.35 : thr) * Math.max(0, 1 - sr * sr * 0.85);
+            wt += driveT;
+            // Subtle authentic wheelie pitch-up reaction
+            trq -= driveT * 0.14;
+          } else if (!passiveOnly && thr < 0) {
+            if (w.wo > 1.2) wt -= sp.trq * 1.25;
             else if (hasF && drv > 0.01) wt -= sp.trq * drv * 0.55 * (1 - clamp(-w.wo / (sp.maxW * 0.52), 0, 1));
-            else wt -= w.wo * 1800;
+            else wt -= w.wo * 1600;
           } else {
-            wt -= w.wo * 350;
+            wt -= w.wo * (passiveOnly ? 1400 : 320);
           }
-          w.wo = clamp(w.wo + (wt / 2600) * dt, -sp.maxW * 0.65, sp.maxW * 1.25);
+          w.wo = clamp(w.wo + (wt / 2900) * dt, -sp.maxW * 0.65, sp.maxW * 1.2);
         } else {
           w.g = 0;
           w.slip = 0;
           w.cx = hx;
           w.cy = hy + sp.R;
           const asf = sp.k * (sp.rest - w.ext) - sp.c * w.ev;
-          fx += -sx * asf * 0.35;
-          fy += -sy * asf * 0.35;
-          let wt = -w.wo * 220;
-          if (thr > 0 && hasF && drv > 0.01) wt += sp.trq * drv * 0.75 * Math.max(0, 1 - w.wo / (sp.maxW * 1.15));
-          else if (thr < 0) {
-            if (w.wo > 0.8) wt -= sp.trq * 1.15;
+          fx += -sx * asf * 0.3;
+          fy += -sy * asf * 0.3;
+          let wt = -w.wo * 240;
+          if (!passiveOnly && thr > 0 && hasF && drv > 0.01) wt += sp.trq * drv * 0.72 * Math.max(0, 1 - w.wo / (sp.maxW * 1.12));
+          else if (!passiveOnly && thr < 0) {
+            if (w.wo > 0.8) wt -= sp.trq * 1.1;
             else if (hasF && drv > 0.01) wt -= sp.trq * drv * 0.35;
           }
-          w.wo += (wt / 1800) * dt;
+          w.wo += (wt / 1900) * dt;
         }
         w.wg = w.g;
         w.wx = hx;
@@ -1089,8 +1121,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         w.wa += w.wo * dt;
       }
 
-      if (!this.rear.g && !this.front.g) {
-        const gs = clamp(localG / 430, 0.55, 1.1);
+      if (!passiveOnly && !this.rear.g && !this.front.g) {
+        const gs = clamp(localG / 430, 0.58, 1.08);
         if (thr > 0) trq -= sp.airT * gs;
         else if (thr < 0) trq += sp.airT * gs;
       }
@@ -1104,8 +1136,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           hull = 1;
           const sf2 = ter.surf(wp.x);
           const np = pen * Math.max(0.4, -sf2.ny);
-          this.x += sf2.nx * np * 0.72;
-          this.y += sf2.ny * np * 0.72;
+          this.x += sf2.nx * np * 0.78;
+          this.y += sf2.ny * np * 0.78;
           const rx = wp.x - this.x;
           const ry = wp.y - this.y;
           const vpx = this.vx - this.omg * ry;
@@ -1113,11 +1145,11 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           const vn = vpx * sf2.nx + vpy * sf2.ny;
           const vt = vpx * sf2.tx + vpy * sf2.ty;
           if (vn < 0) {
-            const jn = -vn * sp.mass * 0.35;
+            const jn = -vn * sp.mass * 0.28;
             this.vx += (sf2.nx * jn) / sp.mass;
             this.vy += (sf2.ny * jn) / sp.mass;
             this.omg += ((rx * sf2.ny - ry * sf2.nx) * jn) / sp.I;
-            const sc = clamp(-vt * 16, -jn * 0.8, jn * 0.8);
+            const sc = clamp(-vt * 22, -jn * 0.9, jn * 0.9);
             this.vx += (sf2.tx * sc) / sp.mass;
             this.vy += (sf2.ty * sc) / sp.mass;
             if (Math.abs(vt) > 95 && Math.random() < 0.35) {
@@ -1127,18 +1159,24 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         }
       }
 
-      const hw = this.wPt(sp.head.x, sp.head.y);
-      const tiltLimit = sp.roofProtect ? 1.65 : 1.25;
-      if (hw.y + sp.head.r * 0.82 > ter.getH(hw.x) && Math.abs(normAng(this.ang)) > tiltLimit) {
-        this.crashed = 1;
-        this.why = 'NECK FLIP!';
-        this.ev.push({ t: 'crash', why: this.why });
-        return { imp, hull };
+      if (!passiveOnly) {
+        const hw = this.wPt(sp.head.x, sp.head.y);
+        const sfH = ter.surf(hw.x);
+        const headPen = (hw.y + sp.head.r * 0.75 - sfH.y) * (-sfH.ny);
+        const tilt = Math.abs(normAng(this.ang));
+        const tiltLimit = sp.roofProtect ? 1.72 : 1.38;
+        if (headPen > 1.5 && tilt > tiltLimit) {
+          this.crashed = 1;
+          this.why = 'NECK FLIP!';
+          this.ev.push({ t: 'crash', why: this.why });
+          return { imp, hull };
+        }
       }
 
       this.vx = clamp(this.vx + (fx / sp.mass) * dt, -900, 1520);
       this.vy = clamp(this.vy + (fy / sp.mass) * dt, -1100, 1250);
-      this.omg = clamp(this.omg + (trq / sp.I) * dt, -9.5, 9.5);
+      const omgMax = (!this.rear.g && !this.front.g) ? (sp.maxAirOmg || 5.2) : 8.5;
+      this.omg = clamp(this.omg + (trq / sp.I) * dt, -omgMax, omgMax);
       this.x += this.vx * dt;
       this.y += this.vy * dt;
       this.ang += this.omg * dt;
@@ -1353,8 +1391,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
     updCam(car, dt) {
       const sp = Math.hypot(car.vx, car.vy);
-      const tx = car.x + clamp(car.vx * 0.35 + 115, 85, 240);
-      const ty = car.y - 26;
+      const tx = car.x + (car.crashed ? 0 : clamp(car.vx * 0.35 + 115, 85, 240));
+      const ty = car.y - 24;
       const bz = this.baseZoom();
       const tz = bz * (1 - Math.min(0.22, sp / 2600) - (!car.rear.g && !car.front.g ? 0.08 : 0));
       const lr = 1 - Math.exp(-6.5 * dt);
@@ -1374,6 +1412,29 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.arcTo(x, y + h, x, y, rad);
       c.arcTo(x, y, x + w, y, rad);
       c.closePath();
+    }
+
+    captureSnapshot(car) {
+      try {
+        if (!this.cv || !this.cv.toDataURL) return '';
+        const snap = document.createElement('canvas');
+        snap.width = 320;
+        snap.height = 190;
+        const sctx = snap.getContext('2d');
+        if (!sctx || !sctx.drawImage) return '';
+
+        const sxCenter = (this.w * 0.34 + (car.x - this.cx) * this.cz) * this.dpr;
+        const syCenter = (this.h * 0.58 + (car.y - this.cy) * this.cz) * this.dpr;
+        const cropW = Math.min(this.cv.width, 320 * this.dpr);
+        const cropH = Math.min(this.cv.height, 190 * this.dpr);
+        const sx = clamp(sxCenter - cropW * 0.5, 0, Math.max(0, this.cv.width - cropW));
+        const sy = clamp(syCenter - cropH * 0.5, 0, Math.max(0, this.cv.height - cropH));
+
+        sctx.drawImage(this.cv, sx, sy, cropW, cropH, 0, 0, 320, 190);
+        return snap.toDataURL('image/png');
+      } catch (_) {
+        return '';
+      }
     }
 
     render(car, ter, parts, t, inp, drv) {
@@ -1487,12 +1548,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       const vR = this.cx + hw + 180;
       const vB = this.cy + (h * 0.75) / this.cz + 260;
 
-      // Fingersports Drag Stadium Spectator Grandstand & Checkered Banners
       if (b.isDrag) {
         const gStart = Math.floor(vL / 180) * 180;
         for (let gx = gStart; gx <= vR; gx += 180) {
           const gy = ter.groundH(gx);
-          // Stadium light tower + checkered banner
           c.fillStyle = '#475569';
           c.fillRect(gx - 3, gy - 115, 6, 115);
           c.fillStyle = '#e2e8f0';
@@ -1502,7 +1561,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           c.fillStyle = '#0f172a';
           c.beginPath(); c.arc(gx + 41, gy - 19, 5, 0, 6.283); c.arc(gx + 57, gy - 19, 5, 0, 6.283); c.fill();
         }
-        // Finish Line Gate at 400m
         const finX = 120 + 400 * PX_PER_M;
         if (finX >= vL - 60 && finX <= vR + 60) {
           const fy = ter.getH(finX);
@@ -1579,7 +1637,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           this.rr(c, -16, -30, 11, 6, 3); c.fill();
           this.rr(c, 5, -24, 11, 6, 3); c.fill();
         } else if (b.prop === 'stadium') {
-          // Tire stacks!
           c.fillStyle = '#1e293b';
           c.strokeStyle = '#090d16';
           c.lineWidth = 2;
@@ -1784,24 +1841,25 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.save();
       c.translate(car.x, car.y);
       c.rotate(car.ang);
+
       if (!car.crashed && ((car.spec.jet && inp && inp.gas && car.fuel > 0) || car.boosting)) {
-        const fl = 28 + Math.random() * 30;
+        const fl = 30 + Math.random() * 34;
         c.fillStyle = '#38bdf8';
         c.beginPath();
-        c.moveTo(-46, -8);
-        c.lineTo(-46 - fl, -2);
-        c.lineTo(-46, 4);
+        c.moveTo(-48, -9);
+        c.lineTo(-48 - fl, -2);
+        c.lineTo(-48, 5);
         c.closePath();
         c.fill();
-        c.fillStyle = '#fbbf24';
+        c.fillStyle = '#fde047';
         c.beginPath();
-        c.moveTo(-46, -5);
-        c.lineTo(-46 - fl * 0.65, -2);
-        c.lineTo(-46, 1);
+        c.moveTo(-48, -5);
+        c.lineTo(-48 - fl * 0.65, -2);
+        c.lineTo(-48, 1);
         c.closePath();
         c.fill();
       }
-      this.drawDriver(c, car, drv);
+      this.drawDriver(c, car, drv, t);
       this.drawBody(c, car.spec, inp && inp.brake, t);
       c.restore();
     }
@@ -1819,8 +1877,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       const ny = Math.cos(ang);
 
       c.save();
-      c.strokeStyle = '#0f172a';
-      c.lineWidth = 7;
+      c.strokeStyle = '#090d16';
+      c.lineWidth = 8;
       c.beginPath();
       c.moveTo(rX - nx * R, rY - ny * R);
       c.lineTo(fX - nx * R, fY - ny * R);
@@ -1828,23 +1886,23 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.lineTo(rX + nx * R, rY + ny * R);
       c.arc(rX, rY, R, ang + Math.PI / 2, ang + (Math.PI * 3) / 2);
       c.closePath();
-      c.fillStyle = 'rgba(15, 23, 42, 0.55)';
+      c.fillStyle = 'rgba(15, 23, 42, 0.72)';
       c.fill();
       c.stroke();
 
       c.strokeStyle = '#94a3b8';
-      c.lineWidth = 2.4;
-      const phase = ((car.rear.wa * R) % 14 + 14) % 14;
+      c.lineWidth = 2.6;
+      const phase = ((car.rear.wa * R) % 13 + 13) % 13;
       const len = Math.hypot(dx, dy) || 1;
-      for (let d = phase; d < len; d += 14) {
+      for (let d = phase; d < len; d += 13) {
         const u = d / len;
         const bx = rX + dx * u;
         const by = rY + dy * u;
         c.beginPath();
-        c.moveTo(bx + nx * (R - 2), by + ny * (R - 2));
-        c.lineTo(bx + nx * (R + 3), by + ny * (R + 3));
-        c.moveTo(bx - nx * (R - 2), by - ny * (R - 2));
-        c.lineTo(bx - nx * (R + 3), by - ny * (R + 3));
+        c.moveTo(bx + nx * (R - 2.5), by + ny * (R - 2.5));
+        c.lineTo(bx + nx * (R + 3.5), by + ny * (R + 3.5));
+        c.moveTo(bx - nx * (R - 2.5), by - ny * (R - 2.5));
+        c.lineTo(bx - nx * (R + 3.5), by - ny * (R + 3.5));
         c.stroke();
       }
       c.restore();
@@ -1863,24 +1921,18 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.save();
       c.translate(mw.x, mw.y);
       c.rotate(Math.atan2(dy, dx));
-      c.strokeStyle = '#111827';
-      c.lineWidth = 6;
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.lineTo(len, 0);
-      c.stroke();
+      c.strokeStyle = '#090d16';
+      c.lineWidth = 7;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
       c.strokeStyle = '#cbd5e1';
-      c.lineWidth = 3;
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.lineTo(len, 0);
-      c.stroke();
+      c.lineWidth = 3.5;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
       c.strokeStyle = car.spec.id === 'monster' ? '#facc15' : '#ef4444';
-      c.lineWidth = 2.2;
+      c.lineWidth = 2.4;
       c.beginPath();
       c.moveTo(3, 0);
       const st = (len - 6) / 8;
-      for (let i = 0; i < 8; i++) c.lineTo(3 + (i + 0.5) * st, i % 2 ? -4.5 : 4.5);
+      for (let i = 0; i < 8; i++) c.lineTo(3 + (i + 0.5) * st, i % 2 ? -4.8 : 4.8);
       c.lineTo(len - 3, 0);
       c.stroke();
       c.restore();
@@ -1893,73 +1945,65 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.rotate(wa);
 
       if (id === 'automobile') {
-        // Antique spoked wooden/brass carriage wheel
-        c.fillStyle = '#111827';
-        c.beginPath();
-        c.arc(0, 0, R + 1, 0, 6.283);
-        c.fill();
-        c.strokeStyle = '#b45309';
-        c.lineWidth = 3;
-        c.beginPath();
-        c.arc(0, 0, R - 3, 0, 6.283);
-        c.stroke();
+        c.fillStyle = '#0f172a';
+        c.beginPath(); c.arc(0, 0, R + 1.5, 0, 6.283); c.fill();
+        c.strokeStyle = '#92400e';
+        c.lineWidth = 3.5;
+        c.beginPath(); c.arc(0, 0, R - 3, 0, 6.283); c.stroke();
         c.strokeStyle = '#d97706';
-        c.lineWidth = 2;
-        for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * 6.283;
-          c.beginPath();
-          c.moveTo(0, 0);
-          c.lineTo(Math.cos(a) * (R - 3), Math.sin(a) * (R - 3));
-          c.stroke();
+        c.lineWidth = 2.2;
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * 6.283;
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * (R - 3), Math.sin(a) * (R - 3)); c.stroke();
         }
         c.fillStyle = '#fbbf24';
-        c.beginPath();
-        c.arc(0, 0, R * 0.22, 0, 6.283);
-        c.fill();
+        c.strokeStyle = '#090d16';
+        c.lineWidth = 1.5;
+        c.beginPath(); c.arc(0, 0, R * 0.24, 0, 6.283); c.fill(); c.stroke();
         c.restore();
         return;
       }
 
-      c.fillStyle = '#111827';
-      c.beginPath();
-      c.arc(0, 0, R + 1, 0, 6.283);
-      c.fill();
+      // Outer tire + deep tread lugs
+      c.fillStyle = '#090d16';
+      c.beginPath(); c.arc(0, 0, R + 1.2, 0, 6.283); c.fill();
       if (id !== 'tank') {
         for (let i = 0; i < tc; i++) {
           c.save();
           c.rotate((i / tc) * 6.283);
-          c.fillRect(R - 2.5, -2.8, 4, 5.6);
+          c.fillStyle = '#0f172a';
+          c.fillRect(R - 2.5, -3, 4.5, 6);
           c.restore();
         }
       }
+      // Sidewall ring
       c.fillStyle = id === 'tank' ? '#365314' : '#334155';
-      c.beginPath();
-      c.arc(0, 0, R - 2.5, 0, 6.283);
-      c.fill();
+      c.beginPath(); c.arc(0, 0, R - 2.6, 0, 6.283); c.fill();
+      c.strokeStyle = id === 'monster' ? '#facc15' : '#475569';
+      c.lineWidth = id === 'monster' ? 2 : 1.2;
+      c.beginPath(); c.arc(0, 0, R - 4.5, 0, 6.283); c.stroke();
+
+      // Metallic alloy rim + 5 spokes + lug bolts
       c.fillStyle = id === 'tank' ? '#65a30d' : '#e2e8f0';
-      c.strokeStyle = '#111827';
+      c.strokeStyle = '#090d16';
       c.lineWidth = 2;
-      c.beginPath();
-      c.arc(0, 0, R * 0.56, 0, 6.283);
-      c.fill();
-      c.stroke();
+      c.beginPath(); c.arc(0, 0, R * 0.56, 0, 6.283); c.fill(); c.stroke();
       c.fillStyle = '#475569';
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * 6.283;
-        c.beginPath();
-        c.moveTo(0, 0);
-        c.arc(0, 0, R * 0.44, a, a + 0.55);
-        c.closePath();
-        c.fill();
+        c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R * 0.44, a, a + 0.52); c.closePath(); c.fill();
+      }
+      c.fillStyle = '#0f172a';
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * 6.283 + 0.25;
+        c.beginPath(); c.arc(Math.cos(a) * R * 0.28, Math.sin(a) * R * 0.28, 1.3, 0, 6.283); c.fill();
       }
       c.fillStyle = id === 'monster' ? '#facc15' : id === 'tank' ? '#111827' : '#ef4444';
-      c.beginPath();
-      c.arc(0, 0, R * 0.18, 0, 6.283);
-      c.fill();
+      c.beginPath(); c.arc(0, 0, R * 0.17, 0, 6.283); c.fill();
       c.restore();
     }
 
-    drawDriver(c, car, drv) {
+    drawDriver(c, car, drv, t = 0) {
       const hd = car.spec.head;
       const d = drv || DRIVERS.bill;
       c.save();
@@ -1971,343 +2015,250 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         c.lineWidth = 1.5;
         c.beginPath();
         c.moveTo(-6, -10);
-        c.lineTo(-22, -6);
-        c.lineTo(-19, 0);
+        c.lineTo(-22, -6 + Math.sin(t * 14) * 2);
+        c.lineTo(-19, Math.sin(t * 14) * 2);
         c.lineTo(-5, -6);
         c.closePath();
         c.fill();
         c.stroke();
       }
+      // Torso + plaid detail for Bill
       c.fillStyle = d.suit;
-      c.strokeStyle = '#111827';
+      c.strokeStyle = '#090d16';
       c.lineWidth = 2;
       this.rr(c, -7, -11, 14, 15, 4);
       c.fill();
       c.stroke();
+      if (d.id === 'bill') {
+        c.strokeStyle = 'rgba(0,0,0,.32)';
+        c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(-6, -5); c.lineTo(6, -5); c.moveTo(0, -10); c.lineTo(0, 3); c.stroke();
+      }
+      // Arm gripping wheel/bars
       c.strokeStyle = d.suit;
       c.lineWidth = 5;
       c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(2, -7);
-      c.lineTo(14, -2);
-      c.stroke();
+      c.beginPath(); c.moveTo(2, -7); c.lineTo(15, -2); c.stroke();
+      c.fillStyle = '#fed7aa';
+      c.beginPath(); c.arc(15, -2, 2.5, 0, 6.283); c.fill();
 
       if (d.head === 'skull') {
         c.fillStyle = '#fde047';
         c.strokeStyle = '#ea580c';
         c.lineWidth = 2;
-        c.beginPath();
-        c.arc(0, -16, hd.r + 1, 0, 6.283);
-        c.fill();
-        c.stroke();
+        c.beginPath(); c.arc(0, -16, hd.r + 1, 0, 6.283); c.fill(); c.stroke();
         c.fillStyle = '#111827';
-        c.beginPath();
-        c.arc(3, -17, 2.4, 0, 6.283);
-        c.fill();
+        c.beginPath(); c.arc(3, -17, 2.4, 0, 6.283); c.fill();
       } else if (d.head === 'cap') {
         c.fillStyle = '#fed7aa';
-        c.strokeStyle = '#111827';
+        c.strokeStyle = '#090d16';
         c.lineWidth = 2;
-        c.beginPath();
-        c.arc(0, -16, hd.r, 0, 6.283);
-        c.fill();
-        c.stroke();
+        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
         c.fillStyle = '#ef4444';
-        c.beginPath();
-        c.arc(0, -17, hd.r + 1, Math.PI, 0);
-        c.fill();
-        c.stroke();
-        c.fillRect(0, -20, 12, 3.5);
-        c.strokeRect(0, -20, 12, 3.5);
-        c.fillStyle = '#111827';
-        c.beginPath();
-        c.arc(4, -15, 1.6, 0, 6.283);
-        c.fill();
+        c.beginPath(); c.arc(0, -17, hd.r + 1, Math.PI, 0); c.fill(); c.stroke();
+        c.fillRect(0, -20, 12, 3.5); c.strokeRect(0, -20, 12, 3.5);
+        c.fillStyle = '#090d16';
+        c.beginPath(); c.arc(4, -15, 1.6, 0, 6.283); c.fill();
       } else if (d.head === 'punk') {
         c.fillStyle = '#fed7aa';
-        c.strokeStyle = '#111827';
+        c.strokeStyle = '#090d16';
         c.lineWidth = 2;
-        c.beginPath();
-        c.arc(0, -16, hd.r, 0, 6.283);
-        c.fill();
-        c.stroke();
+        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
         c.fillStyle = '#facc15';
         c.beginPath();
-        c.moveTo(-8, -22);
-        c.lineTo(-3, -31);
-        c.lineTo(2, -24);
-        c.lineTo(7, -30);
-        c.lineTo(9, -20);
+        c.moveTo(-8, -22); c.lineTo(-3, -31); c.lineTo(2, -24); c.lineTo(7, -30); c.lineTo(9, -20);
         c.closePath();
-        c.fill();
-        c.stroke();
+        c.fill(); c.stroke();
       } else if (d.head === 'duke') {
         c.fillStyle = '#fed7aa';
-        c.strokeStyle = '#111827';
+        c.strokeStyle = '#090d16';
         c.lineWidth = 2;
-        c.beginPath();
-        c.arc(0, -16, hd.r, 0, 6.283);
-        c.fill();
-        c.stroke();
+        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
         c.fillStyle = '#fbbf24';
         c.beginPath();
-        c.moveTo(-9, -22);
-        c.lineTo(-9, -31);
-        c.lineTo(-3, -26);
-        c.lineTo(0, -32);
-        c.lineTo(4, -26);
-        c.lineTo(9, -31);
-        c.lineTo(9, -22);
+        c.moveTo(-9, -22); c.lineTo(-9, -31); c.lineTo(-3, -26); c.lineTo(0, -32); c.lineTo(4, -26); c.lineTo(9, -31); c.lineTo(9, -22);
         c.closePath();
-        c.fill();
-        c.stroke();
+        c.fill(); c.stroke();
       } else {
         c.fillStyle = d.hat;
-        c.strokeStyle = '#111827';
+        c.strokeStyle = '#090d16';
         c.lineWidth = 2;
-        c.beginPath();
-        c.arc(0, -16, hd.r, 0, 6.283);
-        c.fill();
-        c.stroke();
+        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
         c.fillStyle = d.head === 'cyber' ? '#38bdf8' : '#0f172a';
         this.rr(c, 1, -20, 8.5, 6, 2);
         c.fill();
+      }
+
+      // Dizzy stars when crashed!
+      if (car.crashed) {
+        c.fillStyle = '#fde047';
+        c.strokeStyle = '#090d16';
+        c.lineWidth = 1;
+        c.font = '900 10px system-ui,sans-serif';
+        for (let i = 0; i < 3; i++) {
+          const a = t * 6 + (i * Math.PI * 2) / 3;
+          c.fillText('★', Math.cos(a) * 14, -29 + Math.sin(a) * 4);
+        }
       }
       c.restore();
     }
 
     drawBody(c, sp, braking, t) {
       c.lineJoin = 'round';
+      const darkCol = shadeColor(sp.col, -0.18);
+      const grad = c.createLinearGradient(0, -34, 0, 10);
+      grad.addColorStop(0, sp.col);
+      grad.addColorStop(1, darkCol);
+
       if (sp.id === 'car') {
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.5;
+        // Rear spare tire
+        c.fillStyle = '#1e293b'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
+        this.rr(c, -49, -11, 7, 16, 2); c.fill(); c.stroke();
+        // Tubular roll bar behind driver
+        c.strokeStyle = '#090d16'; c.lineWidth = 4.5;
+        c.beginPath(); c.moveTo(-22, -9); c.lineTo(-26, -28); c.lineTo(-15, -28); c.stroke();
+        c.strokeStyle = '#94a3b8'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(-22, -9); c.lineTo(-26, -28); c.lineTo(-15, -28); c.stroke();
+        // Whip antenna
+        c.strokeStyle = '#090d16'; c.lineWidth = 2.2;
+        const tipX = -43 + Math.sin(t * 7) * 3;
+        c.beginPath(); c.moveTo(-40, -10); c.quadraticCurveTo(-48, -24, tipX, -39); c.stroke();
+        c.fillStyle = '#ef4444'; c.beginPath(); c.arc(tipX, -39, 2.5, 0, 6.283); c.fill();
+        // Jeep body + wheel wells + chrome grille
+        c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.6;
         c.beginPath();
-        c.moveTo(-40, -8);
-        c.quadraticCurveTo(-48, -24, -43 + Math.sin(t * 7) * 3, -38);
-        c.stroke();
-        c.fillStyle = sp.col;
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.5;
-        c.beginPath();
-        c.moveTo(-44, 6);
-        c.lineTo(-44, -10);
-        c.lineTo(-18, -10);
-        c.lineTo(-14, -3);
-        c.lineTo(14, -3);
-        c.lineTo(18, -11);
-        c.lineTo(44, -8);
-        c.lineTo(46, 6);
-        c.closePath();
-        c.fill();
-        c.stroke();
-        c.strokeStyle = '#111827';
-        c.lineWidth = 3.5;
-        c.beginPath();
-        c.moveTo(16, -10);
-        c.lineTo(23, -23);
-        c.stroke();
-        c.fillStyle = '#fef08a';
-        c.strokeStyle = '#111827';
-        c.lineWidth = 1.5;
-        c.beginPath();
-        c.arc(44, -5, 3.5, 0, 6.283);
-        c.fill();
-        c.stroke();
+        c.moveTo(-44, 6); c.lineTo(-44, -10); c.lineTo(-18, -10); c.lineTo(-14, -3);
+        c.lineTo(14, -3); c.lineTo(18, -11); c.lineTo(45, -8); c.lineTo(47, 6);
+        c.closePath(); c.fill(); c.stroke();
+        // Racing stripe & fender flares
+        c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(-42, -5, 86, 2.5);
+        c.fillStyle = '#1e293b';
+        this.rr(c, -46, 2, 16, 6, 3); c.fill(); c.stroke();
+        this.rr(c, 30, 2, 16, 6, 3); c.fill(); c.stroke();
+        // Windshield + steering wheel
+        c.strokeStyle = '#090d16'; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(16, -10); c.lineTo(24, -24); c.stroke();
+        c.strokeStyle = '#38bdf8'; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(17, -11); c.lineTo(23, -22); c.stroke();
+        c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(9, -4); c.lineTo(6, -12); c.stroke();
+        // Headlight
+        c.fillStyle = '#fef08a'; c.strokeStyle = '#090d16'; c.lineWidth = 1.6;
+        c.beginPath(); c.arc(46, -4, 3.8, 0, 6.283); c.fill(); c.stroke();
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-46, -8, 4, 7); }
+
       } else if (sp.id === 'automobile') {
-        // Antique carriage canopy & brass radiator
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.5;
-        c.fillStyle = '#78350f';
-        c.fillRect(-28, -36, 38, 6);
-        c.strokeRect(-28, -36, 38, 6);
+        // Fringed carriage canopy + brass pillars
+        c.fillStyle = '#78350f'; c.strokeStyle = '#090d16'; c.lineWidth = 2.4;
+        this.rr(c, -30, -39, 40, 7, 2); c.fill(); c.stroke();
+        c.strokeStyle = '#d97706'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(-25, -32); c.lineTo(-28, -11); c.moveTo(6, -32); c.lineTo(8, -11); c.stroke();
+        // Vintage body + brass radiator
+        c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
         c.beginPath();
-        c.moveTo(-25, -30); c.lineTo(-28, -10);
-        c.moveTo(6, -30); c.lineTo(8, -10);
-        c.stroke();
-        c.fillStyle = sp.col;
-        c.beginPath();
-        c.moveTo(-42, 6);
-        c.lineTo(-42, -16);
-        c.lineTo(-18, -16);
-        c.lineTo(-14, -5);
-        c.lineTo(14, -5);
-        c.lineTo(20, -14);
-        c.lineTo(42, -10);
-        c.lineTo(44, 6);
-        c.closePath();
-        c.fill();
-        c.stroke();
-        c.fillStyle = '#fbbf24';
-        c.beginPath();
-        c.arc(43, -9, 4.5, 0, 6.283);
-        c.fill();
-        c.stroke();
+        c.moveTo(-42, 6); c.lineTo(-42, -16); c.lineTo(-18, -16); c.lineTo(-14, -5);
+        c.lineTo(14, -5); c.lineTo(20, -14); c.lineTo(42, -10); c.lineTo(44, 6);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#fbbf24'; c.fillRect(39, -10, 5, 16); c.strokeRect(39, -10, 5, 16);
+        c.beginPath(); c.arc(45, -9, 4.5, 0, 6.283); c.fill(); c.stroke();
+
       } else if (sp.id === 'bike') {
-        c.strokeStyle = '#111827';
-        c.lineWidth = 4.5;
+        // Exhaust pipe + engine block
+        c.fillStyle = '#94a3b8'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(-35, -8); c.lineTo(-14, 1); c.lineTo(-11, 5); c.lineTo(-34, -3); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#475569'; this.rr(c, -8, -8, 16, 12, 3); c.fill(); c.stroke();
+        // USD Gold front fork
+        c.strokeStyle = '#eab308'; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(18, -18); c.lineTo(35, 2); c.stroke();
+        // Trellis frame
+        c.strokeStyle = '#e2e8f0'; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(-28, 2); c.lineTo(-6, -12); c.lineTo(20, -15); c.lineTo(4, 3); c.closePath(); c.stroke();
+        // Sculpted tank, seat & front fender
+        c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.4;
         c.beginPath();
-        c.moveTo(-32, -8);
-        c.lineTo(-10, 2);
-        c.lineTo(12, 1);
-        c.stroke();
-        c.strokeStyle = '#cbd5e1';
-        c.lineWidth = 2.5;
-        c.beginPath();
-        c.moveTo(-28, 2);
-        c.lineTo(-6, -12);
-        c.lineTo(20, -15);
-        c.lineTo(4, 3);
-        c.closePath();
-        c.stroke();
-        c.fillStyle = sp.col;
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.4;
-        c.beginPath();
-        c.moveTo(-26, -12);
-        c.quadraticCurveTo(-8, -16, 16, -19);
-        c.lineTo(24, -10);
-        c.lineTo(-14, -7);
-        c.closePath();
-        c.fill();
-        c.stroke();
+        c.moveTo(-28, -12); c.quadraticCurveTo(-8, -17, 17, -19); c.lineTo(29, -12); c.lineTo(18, -8); c.lineTo(-14, -7);
+        c.closePath(); c.fill(); c.stroke();
+        // Number plate
+        c.fillStyle = '#fff'; this.rr(c, 18, -21, 9, 8, 2); c.fill(); c.stroke();
+
       } else if (sp.id === 'truck') {
-        c.fillStyle = '#94a3b8';
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.5;
-        this.rr(c, -55, -22, 45, 25, 3);
-        c.fill();
-        c.stroke();
-        c.fillStyle = sp.col;
-        c.beginPath();
-        c.moveTo(-8, 6);
-        c.lineTo(-8, -35);
-        c.lineTo(26, -35);
-        c.lineTo(36, -14);
-        c.lineTo(54, -8);
-        c.lineTo(54, 6);
-        c.closePath();
-        c.fill();
-        c.stroke();
-        c.fillStyle = '#38bdf8';
-        c.beginPath();
-        c.moveTo(4, -31);
-        c.lineTo(23, -31);
-        c.lineTo(32, -16);
-        c.lineTo(4, -16);
-        c.closePath();
-        c.fill();
-        c.stroke();
+        // Wooden cargo crates inside truck bed
+        c.fillStyle = '#b45309'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
+        this.rr(c, -50, -30, 18, 12, 2); c.fill(); c.stroke();
+        this.rr(c, -31, -28, 16, 10, 2); c.fill(); c.stroke();
+        // Ribbed cargo bed
+        c.fillStyle = '#94a3b8'; c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
+        this.rr(c, -55, -22, 46, 25, 3); c.fill(); c.stroke();
+        c.fillStyle = '#64748b'; for (let rx = -48; rx <= -16; rx += 10) c.fillRect(rx, -19, 3, 18);
+        // Chrome vertical exhaust stack
+        c.fillStyle = '#cbd5e1'; this.rr(c, -12, -39, 5, 24, 2); c.fill(); c.stroke();
+        // Heavy Cab
+        c.fillStyle = grad; c.beginPath();
+        c.moveTo(-8, 6); c.lineTo(-8, -36); c.lineTo(26, -36); c.lineTo(36, -14); c.lineTo(54, -8); c.lineTo(54, 6);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#38bdf8'; c.beginPath();
+        c.moveTo(4, -32); c.lineTo(23, -32); c.lineTo(32, -16); c.lineTo(4, -16); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#fde047'; c.beginPath(); c.arc(52, -3, 3.5, 0, 6.283); c.fill(); c.stroke();
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-57, -6, 4, 8); }
+
       } else if (sp.id === 'bus') {
-        c.fillStyle = sp.col;
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.5;
-        c.beginPath();
-        c.moveTo(-64, 7);
-        c.lineTo(-64, -33);
-        c.lineTo(52, -33);
-        c.lineTo(64, -14);
-        c.lineTo(64, 7);
-        c.closePath();
-        c.fill();
-        c.stroke();
+        // Roof luggage rack
+        c.strokeStyle = '#090d16'; c.lineWidth = 2;
+        c.fillStyle = '#94a3b8'; this.rr(c, -48, -38, 62, 5, 2); c.fill(); c.stroke();
+        // Coach shell
+        c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(-64, 7); c.lineTo(-64, -33); c.lineTo(52, -33); c.lineTo(64, -14); c.lineTo(64, 7); c.closePath(); c.fill(); c.stroke();
+        // Windows + glare
         c.fillStyle = '#38bdf8';
         for (let wx = -54; wx <= 22; wx += 19) {
-          this.rr(c, wx, -28, 15, 12, 2);
-          c.fill();
-          c.stroke();
+          this.rr(c, wx, -28, 15, 12, 2); c.fill(); c.stroke();
         }
-        c.fillStyle = sp.acc;
-        c.fillRect(-62, -7, 124, 4);
+        c.fillStyle = sp.acc; c.fillRect(-62, -7, 124, 4.5);
+        c.fillStyle = '#fde047'; c.beginPath(); c.arc(62, -3, 3.5, 0, 6.283); c.fill(); c.stroke();
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-66, -8, 4, 9); }
+
       } else if (sp.id === 'monster') {
-        c.fillStyle = '#cbd5e1';
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2;
-        c.fillRect(-16, -34, 4, 24);
-        c.strokeRect(-16, -34, 4, 24);
-        c.fillStyle = sp.col;
-        c.lineWidth = 2.5;
+        // Tubular lifted frame + roof lightbar
+        c.fillStyle = '#090d16'; c.fillRect(-44, 2, 88, 5);
+        c.fillStyle = '#cbd5e1'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
+        c.fillRect(-16, -35, 4.5, 24); c.strokeRect(-16, -35, 4.5, 24);
+        c.fillStyle = '#fde047'; c.beginPath(); c.arc(-14, -37, 3.5, 0, 6.283); c.fill(); c.stroke();
+        // Pickup shell
+        c.fillStyle = grad; c.lineWidth = 2.6;
         c.beginPath();
-        c.moveTo(-50, 5);
-        c.lineTo(-50, -16);
-        c.lineTo(-14, -16);
-        c.lineTo(-10, -34);
-        c.lineTo(18, -34);
-        c.lineTo(28, -15);
-        c.lineTo(50, -11);
-        c.lineTo(52, 5);
-        c.closePath();
-        c.fill();
-        c.stroke();
+        c.moveTo(-50, 5); c.lineTo(-50, -16); c.lineTo(-14, -16); c.lineTo(-10, -35);
+        c.lineTo(18, -35); c.lineTo(28, -15); c.lineTo(50, -11); c.lineTo(52, 5);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = sp.acc; c.fillRect(-48, -9, 96, 3);
         c.fillStyle = '#38bdf8';
-        c.beginPath();
-        c.moveTo(-6, -30);
-        c.lineTo(15, -30);
-        c.lineTo(23, -17);
-        c.lineTo(-6, -17);
-        c.closePath();
-        c.fill();
-        c.stroke();
+        c.beginPath(); c.moveTo(-6, -31); c.lineTo(15, -31); c.lineTo(23, -17); c.lineTo(-6, -17); c.closePath(); c.fill(); c.stroke();
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-52, -8, 4, 8); }
+
       } else if (sp.id === 'tank') {
-        c.fillStyle = '#365314';
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.4;
-        this.rr(c, 14, -27, 46, 7, 2);
-        c.fill();
-        c.stroke();
-        this.rr(c, 56, -29, 9, 11, 2);
-        c.fill();
-        c.stroke();
-        c.fillStyle = sp.col;
-        c.beginPath();
-        c.moveTo(-24, -15);
-        c.lineTo(-17, -33);
-        c.lineTo(15, -33);
-        c.lineTo(25, -15);
-        c.closePath();
-        c.fill();
-        c.stroke();
-        c.beginPath();
-        c.moveTo(-55, 4);
-        c.lineTo(-48, -15);
-        c.lineTo(44, -15);
-        c.lineTo(56, -4);
-        c.lineTo(50, 4);
-        c.closePath();
-        c.fill();
-        c.stroke();
-        c.fillStyle = '#fde047';
-        c.font = '900 11px system-ui,sans-serif';
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
+        // Cannon + bore evacuator + muzzle brake
+        c.fillStyle = shadeColor(sp.col, -0.1); c.strokeStyle = '#090d16'; c.lineWidth = 2.4;
+        this.rr(c, 14, -27, 46, 7, 2); c.fill(); c.stroke();
+        this.rr(c, 32, -28.5, 11, 10, 2); c.fill(); c.stroke();
+        this.rr(c, 56, -29.5, 9, 12, 2); c.fill(); c.stroke();
+        // Armored turret
+        c.fillStyle = grad;
+        c.beginPath(); c.moveTo(-24, -15); c.lineTo(-17, -34); c.lineTo(15, -34); c.lineTo(25, -15); c.closePath(); c.fill(); c.stroke();
+        // Sloped hull + side armor skirt
+        c.beginPath(); c.moveTo(-55, 4); c.lineTo(-48, -15); c.lineTo(44, -15); c.lineTo(56, -4); c.lineTo(50, 4); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#fde047'; c.font = '900 11px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText('★', 0, -6);
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-54, -9, 4, 7); }
+
       } else {
-        c.fillStyle = '#334155';
-        c.strokeStyle = '#111827';
-        c.lineWidth = 2.5;
-        this.rr(c, -53, -12, 12, 16, 3);
-        c.fill();
-        c.stroke();
-        c.fillStyle = sp.col;
-        c.beginPath();
-        c.moveTo(-46, 6);
-        c.lineTo(-46, -14);
-        c.lineTo(-12, -20);
-        c.lineTo(16, -20);
-        c.lineTo(54, -2);
-        c.lineTo(54, 6);
-        c.closePath();
-        c.fill();
-        c.stroke();
+        // Jet Rocket with swept delta fin & cockpit canopy
+        c.fillStyle = '#334155'; c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
+        this.rr(c, -54, -12, 12, 16, 3); c.fill(); c.stroke();
+        c.fillStyle = sp.acc;
+        c.beginPath(); c.moveTo(-44, -14); c.lineTo(-56, -30); c.lineTo(-34, -18); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = grad;
+        c.beginPath(); c.moveTo(-46, 6); c.lineTo(-46, -14); c.lineTo(-12, -21); c.lineTo(16, -21); c.lineTo(56, -2); c.lineTo(54, 6); c.closePath(); c.fill(); c.stroke();
         c.fillStyle = '#38bdf8';
-        c.beginPath();
-        c.ellipse(6, -16, 18, 6, 0, Math.PI, 0);
-        c.fill();
-        c.stroke();
+        c.beginPath(); c.ellipse(6, -17, 19, 6.5, 0, Math.PI, 0); c.fill(); c.stroke();
       }
     }
   }
@@ -2326,7 +2277,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     c.fillStyle = sg;
     c.fillRect(0, 0, w, h);
 
-    // Rainbow
     const cols = ['#ef4444', '#f97316', '#facc15', '#4ade80', '#38bdf8', '#a855f7'];
     cols.forEach((col, i) => {
       c.strokeStyle = col;
@@ -2336,7 +2286,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.stroke();
     });
 
-    // Clouds
     c.fillStyle = 'rgba(255,255,255,.88)';
     for (let i = 0; i < 5; i++) {
       const x = (i * w * 0.25 + t * 14) % (w + 160) - 80;
@@ -2348,7 +2297,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.fill();
     }
 
-    // UFO beaming cow
     const ux = w * 0.18;
     const uy = h * 0.38 + Math.sin(t * 2) * 5;
     c.fillStyle = 'rgba(125,211,252,.35)';
@@ -2358,7 +2306,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     c.fillStyle = '#fde047';
     c.beginPath(); c.arc(ux, uy - 4, 13, Math.PI, 0); c.fill(); c.stroke();
 
-    // Rolling green hill
     c.fillStyle = '#78350f';
     c.beginPath();
     c.moveTo(0, h);
@@ -2376,7 +2323,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     }
     c.stroke();
 
-    // Flying red fuel jerrycan & coins
     c.save();
     c.translate(w * 0.36, h * 0.52 + Math.cos(t * 3) * 6);
     c.rotate(-0.25);
@@ -2384,7 +2330,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     c.fillRect(-14, -16, 28, 32); c.strokeRect(-14, -16, 28, 32);
     c.restore();
 
-    // Jumping Red Jeep preview
     c.save();
     c.translate(w * 0.52, h * 0.54 + Math.sin(t * 2.6) * 8);
     c.rotate(-0.28);
@@ -2398,7 +2343,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     c.restore();
   }
 
-  const SAVE_KEY = 'hcr_web_pro_v4';
+  const SAVE_KEY = 'hill_master_save_v4';
   function loadSave() {
     const fb = {
       coins: 5000, gems: 20, parts: 15, nitroBottles: 5,
@@ -2409,7 +2354,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       tasks: { dist: 0, flips: 0, coins: 0, claimed: {} }
     };
     try {
-      const r = localStorage.getItem(SAVE_KEY);
+      const r = localStorage.getItem(SAVE_KEY) || localStorage.getItem('hcr_web_pro_v4');
       if (!r) return fb;
       const p = JSON.parse(r);
       return { ...fb, ...p, upg: { ...(p.upg || {}) }, best: { ...(p.best || {}) }, tasks: { ...fb.tasks, ...(p.tasks || {}) } };
@@ -2425,7 +2370,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     constructor() {
       const $ = (id) => document.getElementById(id);
       this.el = {
-        stage: $('stage'), cv: $('cv'),
+        stage: $('stage'), cv: $('cv'), flash: $('crash-flash'),
         scrLoad: $('scr-load'), splashCv: $('splash-cv'), loadFill: $('load-fill'), loadLbl: $('load-lbl'),
         scrMenu: $('scr-menu'), mCoins: $('m-coins'), mGems: $('m-gems'), mParts: $('m-parts'), mNitro: $('m-nitro'),
         mNote: $('m-note'), mMid: $('m-mid'),
@@ -2439,9 +2384,11 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         bm: $('b-mute'), bp: $('b-pause'), br: $('b-rot'),
         msFlip: $('ms-flip'), msAir: $('ms-air'), msWhl: $('ms-whl'),
         dragOverlay: $('drag-overlay'), dragBanner: $('drag-banner'), tlR: $('tl-r'), tlY: $('tl-y'), tlG: $('tl-g'),
-        mo: $('m-over'), oBan: $('o-ban'), ow: $('o-why'), or: $('o-rec'), oi: $('o-ico'), os: $('o-stg'),
-        od: $('o-dist'), ob: $('o-best'), oc: $('o-coins'), ot: $('o-trks'), odb: $('o-dbon'),
-        ogm: $('o-gems'), otot: $('o-tot'), oh: $('o-home'), ou: $('o-upg'), oret: $('o-ret'),
+        mo: $('m-over'), oBan: $('o-ban'), ow: $('o-why'), or: $('o-rec'),
+        oSnapImg: $('o-snap-img'), oStamp: $('o-stamp'), oSnapCap: $('o-snap-cap'),
+        oVeh: $('o-veh'), os: $('o-stg'), od: $('o-dist'), ob: $('o-best'),
+        oc: $('o-coins'), ot: $('o-trks'), odb: $('o-dbon'), ogm: $('o-gems'), otot: $('o-tot'),
+        oh: $('o-home'), ou: $('o-upg'), oret: $('o-ret'),
         mp: $('m-pau'), ph: $('p-home'), pr: $('p-rst'), prs: $('p-res'),
         mSub: $('m-sub'), subTitle: $('sub-title'), subBody: $('sub-body'), subClose: $('sub-close')
       };
@@ -2469,6 +2416,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       this.dragTimer = 0;
       this.dragDone = 0;
       this.lastLight = -1;
+      this.crashSnapUrl = '';
+      this.snapCaptured = false;
       this.noticeTimer = null;
 
       this.bind();
@@ -2818,7 +2767,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.fillStyle = sg;
       c.fillRect(0, 0, w, h);
 
-      // Hills
       c.fillStyle = bio.mts[1];
       c.beginPath();
       c.moveTo(0, h);
@@ -2839,7 +2787,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         c.fillRect(w * 0.72, h * 0.28, 22, 12);
       }
 
-      // Draw actual vehicle centered
       const tempCar = new CarPhysics(spec, 0, null);
       tempCar.x = 0;
       tempCar.y = 0;
@@ -2867,7 +2814,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       hdr.className = 'tune-header';
       hdr.innerHTML = `<div class="outline" style="font-size:15px">🔧 TUNE · ${v.icon} ${v.name.toUpperCase()}</div>`;
 
-      // Calculate Upgrade All cost
       let allCost = 0;
       let anyCan = false;
       UPGS.forEach((d) => {
@@ -3072,7 +3018,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       this.el.subTitle.textContent = '📋 DAILY CHALLENGES';
       const t = this.save.tasks;
       const defs = [
-        { id: 't_dist', name: 'Hill Climber', desc: 'Drive 500m total', cur: t.dist, goal: 500, reward: 1200 },
+        { id: 't_dist', name: 'Hill Master', desc: 'Drive 500m total', cur: t.dist, goal: 500, reward: 1200 },
         { id: 't_flip', name: 'Stunt Legend', desc: 'Land 3 Flips', cur: t.flips, goal: 3, reward: 1500 },
         { id: 't_coin', name: 'Gold Rusher', desc: 'Collect 250 Coins', cur: t.coins, goal: 250, reward: 1000 }
       ];
@@ -3139,7 +3085,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     }
 
     start() {
-      // Check unlocked
       if (!this.save.uVeh.includes(this.save.veh)) {
         this.menuTab = 'vehicle';
         this.renderMenu();
@@ -3167,6 +3112,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       this.dragDone = 0;
       this.dragTimer = this.ter.biome.isDrag ? 2.1 : 0;
       this.lastLight = -1;
+      this.crashSnapUrl = '';
+      this.snapCaptured = false;
 
       this.el.msFlip.classList.remove('lit');
       this.el.msAir.classList.remove('lit');
@@ -3231,6 +3178,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     finishRun() {
       this.st = 'gameover';
       this.snd.eng(0, 0, 0);
+      if (!this.crashSnapUrl) {
+        this.crashSnapUrl = this.ren.captureSnapshot(this.car);
+      }
+
       const bid = this.ter.biome.id;
       let isNew = false;
       let distBon = Math.floor(this.rd * 0.5);
@@ -3259,8 +3210,17 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         ? '⛽ OUT OF FUEL!'
         : `💥 ${this.car.why || 'DRIVER DOWN!'}`;
       this.el.or.classList.toggle('hidden', !isNew);
-      this.el.oi.textContent = v.icon;
-      this.el.os.textContent = this.ter.biome.name;
+
+      this.el.oStamp.textContent = this.dragDone ? 'FINISH CAM' : 'CRASH CAM';
+      this.el.oStamp.classList.toggle('win', !!this.dragDone);
+      this.el.oSnapCap.textContent = `${v.name.toUpperCase()} · ${this.dragDone ? this.runTime.toFixed(3) + 's' : this.rd + 'm'}`;
+      if (this.crashSnapUrl) {
+        this.el.oSnapImg.src = this.crashSnapUrl;
+        this.el.oSnapImg.classList.remove('hidden');
+      }
+
+      this.el.oVeh.textContent = `${v.icon} ${v.name}`;
+      this.el.os.textContent = `${this.ter.biome.icon} ${this.ter.biome.name}`;
       this.el.od.textContent = this.dragDone ? `${this.runTime.toFixed(3)} s` : `${this.rd} m`;
       this.el.ob.textContent = this.ter.biome.isDrag
         ? `BEST: ${this.save.bestDragTime ? this.save.bestDragTime.toFixed(3) + ' s' : '--'}`
@@ -3304,7 +3264,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           this.runTime += dt;
         }
 
-        // Bottle auto-refill when tapping boost if bar low and bottles available
         if (this.inp.boost && this.car.nitro < 15 && this.save.nitroBottles > 0 && !lockedStart) {
           this.save.nitroBottles--;
           this.car.nitro = 100;
@@ -3338,7 +3297,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
             this.prt.add(ev.x, ev.y, ev.vx, -60 - Math.random() * 70, '#fde047', 2.5, 0.3, 360, 0);
           } else if (ev.t === 'crash') {
             this.snd.crash();
-            this.ren.shk = 15;
+            this.ren.shk = 14;
             this.prt.burst(this.car.x, this.car.y, '#ef4444');
           }
         }
@@ -3391,16 +3350,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         this.ren.updCam(this.car, dt);
         this.hud();
         this.snd.eng(this.car.rpm, this.inp.gas ? 1 : this.inp.brake ? -1 : 0, !this.car.crashed && this.car.fuel > 0, this.car.spec.pitch);
-
-        if (this.ter.biome.isDrag && !this.dragDone && this.rd >= 400) {
-          this.dragDone = 1;
-          this.el.msWhl.classList.add('lit');
-          this.snd.trick();
-          this.finishRun();
-        } else if (this.car.crashed) {
-          this.cd += dt;
-          if (this.cd > 1.0) this.finishRun();
-        }
       } else {
         this.prt.upd(dt);
       }
@@ -3408,6 +3357,27 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       if (this.st !== 'loading') {
         this.ren.render(this.car, this.ter, this.prt, this.simT, this.inp, DRIVERS[this.save.drv]);
       }
+
+      if (this.st === 'playing') {
+        if (this.ter.biome.isDrag && !this.dragDone && this.rd >= 400) {
+          this.dragDone = 1;
+          this.el.msWhl.classList.add('lit');
+          this.snd.trick();
+          this.crashSnapUrl = this.ren.captureSnapshot(this.car);
+          this.finishRun();
+        } else if (this.car.crashed) {
+          this.cd += dt;
+          // Capture snapshot ~0.45s after crash so the flipped vehicle settles visibly on the terrain!
+          if (!this.snapCaptured && this.cd >= 0.45) {
+            this.snapCaptured = true;
+            this.crashSnapUrl = this.ren.captureSnapshot(this.car);
+            this.el.flash.classList.add('pop');
+            setTimeout(() => this.el.flash.classList.remove('pop'), 180);
+          }
+          if (this.cd > 1.15) this.finishRun();
+        }
+      }
+
       requestAnimationFrame((t) => this.loop(t));
     }
   }
