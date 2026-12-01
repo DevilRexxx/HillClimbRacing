@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Hill Master — 2D Physics Off-Road Racing</title>
+<title>Hill Master — Custom 2D Physics Off-Road Racing</title>
 <style>
 :root{
   --bg:#0d1322;
@@ -17,10 +17,10 @@
   --dim:#cbd5e1;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var(--bg);color:var(--txt);font-family:'Trebuchet MS',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;touch-action:none}
-#viewport{position:relative;width:100%;height:100%;min-height:420px;overflow:hidden;background:var(--bg)}
+html,body{width:100%;height:100%;min-height:320px;overflow:hidden;background:var(--bg);color:var(--txt);font-family:'Trebuchet MS',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;touch-action:none}
+#viewport{position:relative;width:100%;height:100%;min-height:320px;overflow:hidden;background:var(--bg)}
 #stage{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
-#stage.rot{position:absolute;top:50%;left:50%;width:100vh;height:100vw;min-width:460px;min-height:320px;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+#stage.rot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
 #cv{display:block;width:100%;height:100%;touch-action:none}
 
 .outline{font-weight:900;color:#fff;text-shadow:-2px -2px 0 #090d16,2px -2px 0 #090d16,-2px 2px 0 #090d16,2px 2px 0 #090d16,0 3px 0 #000}
@@ -32,8 +32,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .load-top{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-start}
 .ver-tag{font-size:12px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000;background:rgba(0,0,0,.38);padding:3px 9px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35)}
 .load-logo{position:relative;z-index:2;text-align:center;margin-top:4px;line-height:.92}
-.load-logo .l1{font-size:clamp(36px,7.5vw,62px);font-weight:900;color:#fde047;letter-spacing:2px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 6px 0 #92400e}
-.load-logo .l2{font-size:clamp(42px,8.5vw,70px);font-weight:900;color:#fff;letter-spacing:2.5px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 7px 0 #0f172a}
+.load-logo .l1{font-size:clamp(34px,7.5vw,62px);font-weight:900;color:#fde047;letter-spacing:2px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 6px 0 #92400e}
+.load-logo .l2{font-size:clamp(40px,8.5vw,70px);font-weight:900;color:#fff;letter-spacing:2.5px;text-shadow:-3px -3px 0 #0f172a,3px -3px 0 #0f172a,-3px 3px 0 #0f172a,3px 3px 0 #0f172a,0 7px 0 #0f172a}
 .load-bot{position:relative;z-index:2;width:min(420px,84%);display:flex;flex-direction:column;align-items:center;gap:7px}
 .load-bar-outer{width:100%;height:26px;background:#1e293b;border:3px solid #090d16;border-radius:6px;padding:3px;box-shadow:0 5px 0 rgba(0,0,0,.55);overflow:hidden;transform:skewX(-10deg)}
 .load-bar-fill{height:100%;width:0%;background:linear-gradient(180deg,#7dd3fc 0%,#0284c7 55%,#0369a1 100%);border-radius:3px;transition:width .08s linear;box-shadow:inset 0 2px 2px rgba(255,255,255,.65)}
@@ -41,38 +41,38 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
 /* MAIN GARAGE STUDIO MENU */
 #scr-menu{
-  position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px 10px;
+  position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px 10px;gap:6px;
   background:
     radial-gradient(ellipse at 50% 44%,rgba(148,163,184,.26) 0%,rgba(15,23,42,.85) 56%,rgba(8,12,22,.97) 100%),
     repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 18px,rgba(0,0,0,.14) 18px 36px),
     linear-gradient(180deg,#1a243b,#0a0f1c);
 }
-.m-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.m-cur{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.brand-chip{background:linear-gradient(135deg,#f59e0b,#dc2626);border:2px solid #000;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:900;letter-spacing:.6px;color:#fff;text-shadow:0 1px 0 #000;box-shadow:0 3px 0 rgba(0,0,0,.6)}
-.mpill{background:rgba(9,13,22,.86);border:2px solid #000;border-radius:7px;padding:3px 9px 3px 5px;display:flex;align-items:center;gap:5px;font-weight:900;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.6)}
-.mico{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0}
+.m-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.m-cur{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.brand-chip{background:linear-gradient(135deg,#f59e0b,#dc2626);border:2px solid #000;border-radius:7px;padding:3px 8px;font-size:11.5px;font-weight:900;letter-spacing:.6px;color:#fff;text-shadow:0 1px 0 #000;box-shadow:0 3px 0 rgba(0,0,0,.6)}
+.mpill{background:rgba(9,13,22,.86);border:2px solid #000;border-radius:7px;padding:3px 8px 3px 5px;display:flex;align-items:center;gap:4px;font-weight:900;font-size:12.5px;box-shadow:0 3px 0 rgba(0,0,0,.6)}
+.mico{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0}
 .mico.coin{background:radial-gradient(circle at 35% 35%,#fef08a,#f59e0b 70%,#b45309);border:2px solid #000;color:#78350f;font-size:10px}
-.m-act-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sq-btn{height:36px;min-width:36px;padding:0 8px;border-radius:8px;border:2.5px solid #090d16;background:linear-gradient(180deg,#475569,#1e293b);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 3px 0 #090d16}
+.m-act-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sq-btn{height:34px;min-width:34px;padding:0 8px;border-radius:8px;border:2.5px solid #090d16;background:linear-gradient(180deg,#475569,#1e293b);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 3px 0 #090d16}
 .sq-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090d16}
-.sq-btn.free{background:linear-gradient(180deg,#fde047,#eab308);color:#111827;font-size:11px;padding:0 10px}
+.sq-btn.free{background:linear-gradient(180deg,#fde047,#eab308);color:#111827;font-size:11px;padding:0 9px}
 .sq-btn.nitro{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;font-size:12px}
-.sq-btn.paint{background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff}
+.sq-btn.paint{background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;font-size:12px}
 
-.m-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;position:relative;padding:6px 0}
-.carousel-title{font-size:clamp(16px,2.5vw,21px);font-weight:900;letter-spacing:1.2px;margin-bottom:8px;text-transform:uppercase}
-.carousel-wrap{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;position:relative}
-.car-arrow{width:34px;height:52px;border-radius:9px;border:2.5px solid #000;background:rgba(15,23,42,.85);color:#fff;font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 #000;flex-shrink:0;z-index:3}
+.m-mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow-y:auto;overflow-x:hidden;position:relative;padding:4px 0}
+.carousel-title{font-size:clamp(15px,2.5vw,21px);font-weight:900;letter-spacing:1.2px;margin-bottom:6px;text-transform:uppercase;text-align:center}
+.carousel-wrap{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.car-arrow{width:34px;height:50px;border-radius:9px;border:2.5px solid #000;background:rgba(15,23,42,.85);color:#fff;font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 #000;flex-shrink:0;z-index:3}
 .car-arrow:active{transform:scale(.94)}
-.carousel-track{display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:6px 4px;max-width:100%}
+.carousel-track{display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;padding:4px;max-width:100%}
 .pcard{
   position:relative;flex-shrink:0;border-radius:10px;border:3px solid #090d16;background:linear-gradient(180deg,#24324d,#111827);
   cursor:pointer;overflow:hidden;transition:transform .16s ease,border-color .16s ease,opacity .16s ease;
   box-shadow:0 8px 22px rgba(0,0,0,.65);display:flex;flex-direction:column
 }
-.pcard.side{width:min(205px,30vw);height:min(148px,28vh);opacity:.72;transform:scale(.91)}
-.pcard.active{width:min(310px,54vw);height:min(198px,37vh);border:4px solid #ffffff;box-shadow:0 0 26px rgba(255,255,255,.32),0 10px 26px rgba(0,0,0,.78);z-index:2}
+.pcard.side{width:min(195px,28vw);height:min(140px,26vh);opacity:.72;transform:scale(.91)}
+.pcard.active{width:min(310px,54vw);height:min(196px,36vh);border:4px solid #ffffff;box-shadow:0 0 26px rgba(255,255,255,.32),0 10px 26px rgba(0,0,0,.78);z-index:2}
 .pcard canvas{width:100%;height:100%;display:block}
 .pcard-top{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}
 .pcard-badge{background:#fbbf24;color:#111827;font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:4px;border:1.5px solid #000}
@@ -85,12 +85,13 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .lock-pill{background:rgba(15,23,42,.92);border:2px solid #000;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:900;color:#fde047;display:flex;align-items:center;gap:5px;box-shadow:0 3px 0 #000}
 .lock-icon{position:absolute;right:8px;bottom:8px;font-size:20px;filter:drop-shadow(0 2px 0 #000)}
 
-.sel-meta{margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:12px;font-weight:800;color:var(--dim)}
-.unlock-cta{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827;border:2.5px solid #000;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000}
+.sel-meta{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:11.5px;font-weight:800;color:var(--dim);text-align:center;padding:0 6px}
+.unlock-cta{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827;border:2.5px solid #000;border-radius:8px;padding:4px 11px;font-size:11.5px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000}
+.cust-cta{background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:2.5px solid #000;border-radius:8px;padding:4px 11px;font-size:11.5px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000}
 
 /* TUNE PANEL */
 .tune-shell{width:min(760px,98%);display:flex;flex-direction:column;gap:8px;align-items:center}
-.tune-header{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tune-header{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .up-all-btn{background:linear-gradient(180deg,#38bdf8,#0284c7);border:2.5px solid #000;border-radius:8px;padding:5px 13px;color:#fff;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000;display:flex;align-items:center;gap:6px}
 .up-all-btn:disabled{opacity:.5;cursor:not-allowed}
 .tune-grid{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -101,7 +102,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .tcard-pips{width:100%;display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
 .tpip{height:6px;background:#0f172a;border:1px solid #000;border-radius:1px}
 .tpip.on{background:linear-gradient(180deg,#7dd3fc,#0284c7)}
-.tcard-svg{width:62px;height:56px;display:grid;place-items:center}
+.tcard-svg{width:62px;height:52px;display:grid;place-items:center}
 .tcard-foot{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;color:#e2e8f0}
 
 /* SHOP PANEL */
@@ -111,14 +112,14 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .sbtn:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
 
 /* BOTTOM 5-TAB DOCK */
-.m-dock{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.25fr;gap:6px;padding-top:4px}
+.m-dock{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.25fr;gap:6px;padding-top:2px;flex-shrink:0}
 .dtab{
-  height:52px;border-radius:8px;border:3px solid #090d16;background:linear-gradient(180deg,#4b5563,#272e3a);
-  color:#fff;font-weight:900;font-size:13px;letter-spacing:.6px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  height:50px;border-radius:8px;border:3px solid #090d16;background:linear-gradient(180deg,#4b5563,#272e3a);
+  color:#fff;font-weight:900;font-size:12.5px;letter-spacing:.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
   box-shadow:0 4px 0 #090d16;text-shadow:0 2px 0 #000
 }
 .dtab.active{background:linear-gradient(180deg,#38bdf8,#0284c7)}
-.dtab.start{background:linear-gradient(180deg,#86efac,#22c55e 52%,#15803d);font-size:16px;letter-spacing:1px}
+.dtab.start{background:linear-gradient(180deg,#86efac,#22c55e 52%,#15803d);font-size:15.5px;letter-spacing:1px}
 .dtab:active{transform:translateY(2px);box-shadow:0 2px 0 #090d16}
 
 .notice-float{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(220,38,38,.95);border:2px solid #000;color:#fff;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.5)}
@@ -131,25 +132,25 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .htop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .hleft{display:flex;flex-direction:column;gap:4px}
 .fuel-row{display:flex;align-items:center;gap:6px}
-.fuel-ico{width:26px;height:28px;background:linear-gradient(180deg,#ef4444,#b91c1c);border:2.5px solid #090d16;border-radius:5px;display:grid;place-items:center;font-size:12px;box-shadow:0 2px 0 #090d16}
-.fuel-box{width:144px;height:20px;background:#1e293b;border:3px solid #090d16;border-radius:5px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.fuel-ico{width:25px;height:27px;background:linear-gradient(180deg,#ef4444,#b91c1c);border:2.5px solid #090d16;border-radius:5px;display:grid;place-items:center;font-size:12px;box-shadow:0 2px 0 #090d16}
+.fuel-box{width:140px;height:19px;background:#1e293b;border:3px solid #090d16;border-radius:5px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.5)}
 .fuel-box.low{border-color:#ef4444;animation:plf .45s infinite alternate}
 @keyframes plf{from{box-shadow:0 0 4px #ef4444}to{box-shadow:0 0 18px #ef4444}}
 .ffill{height:100%;width:100%;background:linear-gradient(180deg,#a3e635 0%,#4d7c0f 100%);transition:width .08s linear}
-.cur-row{display:flex;align-items:center;gap:6px;font-size:16px}
-.timer-row{font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+.cur-row{display:flex;align-items:center;gap:5px;font-size:15px}
+.timer-row{font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
 
-.prog-bar-wrap{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:min(320px,42vw)}
+.prog-bar-wrap{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:min(300px,38vw)}
 .prog-track{width:100%;height:10px;background:rgba(15,23,42,.75);border:2px solid #090d16;border-radius:99px;position:relative;overflow:visible}
 .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:99px}
 .prog-pin{position:absolute;top:-4px;width:10px;height:14px;background:#fff;border:2px solid #000;border-radius:3px;transform:translateX(-50%)}
-.prog-lbls{width:100%;display:flex;justify-content:space-between;font-size:13px}
+.prog-lbls{width:100%;display:flex;justify-content:space-between;font-size:12.5px}
 
-.hright{display:flex;align-items:flex-start;gap:6px;pointer-events:auto}
-.medal-box{background:rgba(15,23,42,.55);border:2px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 7px;display:flex;gap:6px;align-items:center;pointer-events:none}
+.hright{display:flex;align-items:flex-start;gap:5px;pointer-events:auto}
+.medal-box{background:rgba(15,23,42,.55);border:2px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 7px;display:flex;gap:5px;align-items:center;pointer-events:none}
 .mslot{width:22px;height:22px;border-radius:5px;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:12px;opacity:.35;transition:transform .2s,opacity .2s}
 .mslot.lit{opacity:1;background:rgba(251,191,36,.28);border-color:#fbbf24;transform:scale(1.1)}
-.pause-sq{width:38px;height:38px;border-radius:8px;border:3px solid #090d16;background:linear-gradient(180deg,#ffffff,#cbd5e1);color:#111827;font-size:15px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #090d16}
+.pause-sq{width:36px;height:36px;border-radius:8px;border:3px solid #090d16;background:linear-gradient(180deg,#ffffff,#cbd5e1);color:#111827;font-size:14px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #090d16}
 .pause-sq:active{transform:translateY(2px);box-shadow:0 1px 0 #090d16}
 
 .drag-overlay{position:absolute;top:52px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:15}
@@ -166,7 +167,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
 .hbot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;position:relative}
 .pedal-wrap{display:flex;flex-direction:column;align-items:center;pointer-events:auto}
-.pedal{width:98px;height:82px;border-radius:10px;border:3px solid #1e293b;background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 60%,#64748b 100%);box-shadow:0 5px 0 #0f172a,inset 0 2px 2px rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 8px 6px;cursor:pointer;touch-action:none}
+.pedal{width:96px;height:80px;border-radius:10px;border:3px solid #1e293b;background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 60%,#64748b 100%);box-shadow:0 5px 0 #0f172a,inset 0 2px 2px rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 8px 6px;cursor:pointer;touch-action:none}
 .holes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px}
 .holes span{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#334155,#0f172a);border:1.5px solid #cbd5e1}
 .plbl{font-weight:900;font-size:12px;letter-spacing:.8px;color:#1e293b;text-shadow:0 1px 0 rgba(255,255,255,.6)}
@@ -175,27 +176,27 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .pbrk.active{background:linear-gradient(180deg,#fca5a5,#ef4444)}
 .pgas.active{background:linear-gradient(180deg,#86efac,#22c55e)}
 
-.mid-dash{display:flex;align-items:flex-end;gap:10px;margin-bottom:4px}
-.nitro-btn{pointer-events:auto;width:54px;height:54px;border-radius:50%;border:3px solid #090d16;background:radial-gradient(circle at 35% 30%,#e0f2fe,#38bdf8 65%,#0284c7);box-shadow:0 4px 0 #090d16;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;margin-bottom:6px;flex-shrink:0}
+.mid-dash{display:flex;align-items:flex-end;gap:9px;margin-bottom:4px}
+.nitro-btn{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:3px solid #090d16;background:radial-gradient(circle at 35% 30%,#e0f2fe,#38bdf8 65%,#0284c7);box-shadow:0 4px 0 #090d16;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;margin-bottom:6px;flex-shrink:0}
 .nitro-btn.empty{filter:grayscale(.85);opacity:.6}
 .nitro-btn:active,.nitro-btn.active{transform:translateY(3px);box-shadow:0 1px 0 #090d16}
 .nitro-fill{position:absolute;bottom:0;left:0;right:0;height:100%;background:rgba(14,165,233,.35);pointer-events:none}
-.nitro-ico{font-size:19px;z-index:2;filter:drop-shadow(0 2px 0 #0f172a)}
+.nitro-ico{font-size:18px;z-index:2;filter:drop-shadow(0 2px 0 #0f172a)}
 .nitro-txt{font-size:8px;font-weight:900;color:#fff;text-shadow:0 1px 1px #000;z-index:2}
 
-.gauges{display:flex;gap:10px;align-items:flex-end}
-.gbox{width:84px;height:78px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(15,23,42,.82),rgba(9,13,22,.94));border:3px solid #fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;box-shadow:0 3px 0 #000}
+.gauges{display:flex;gap:8px;align-items:flex-end}
+.gbox{width:80px;height:74px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(15,23,42,.82),rgba(9,13,22,.94));border:3px solid #fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;box-shadow:0 3px 0 #000}
 .garc{position:absolute;inset:5px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-bottom-color:transparent;border-right-color:#ef4444}
-.gndl{position:absolute;bottom:50%;left:calc(50% - 2px);width:4px;height:28px;background:linear-gradient(180deg,#fff,#ef4444);transform-origin:bottom center;transform:rotate(-110deg);border-radius:3px;border:1px solid #090d16}
+.gndl{position:absolute;bottom:50%;left:calc(50% - 2px);width:4px;height:26px;background:linear-gradient(180deg,#fff,#ef4444);transform-origin:bottom center;transform:rotate(-110deg);border-radius:3px;border:1px solid #090d16}
 .gcap{position:absolute;top:50%;left:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:#e2e8f0;border:2px solid #090d16}
-.gtit{font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;z-index:2}
+.gtit{font-size:9.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;z-index:2}
 
-/* MODALS + POLAROID CRASH SNAPSHOT */
-.modal{position:absolute;inset:0;background:rgba(5,8,16,.82);display:flex;align-items:center;justify-content:center;padding:12px;z-index:45}
-.go-card{width:min(620px,97%);max-height:94vh;overflow-y:auto;background:linear-gradient(180deg,#25334d,#121a2b);border:3px solid #090d16;border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.85);display:flex;flex-direction:column;gap:10px}
-.go-banner{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#dc2626,#ea580c);border:2.5px solid #090d16;border-radius:10px;padding:8px 12px;box-shadow:0 3px 0 #090d16}
+/* MODALS + CUSTOMIZER + POLAROID SNAPSHOT */
+.modal{position:absolute;inset:0;background:rgba(5,8,16,.82);display:flex;align-items:center;justify-content:center;padding:10px;z-index:45}
+.go-card{width:min(630px,98%);max-height:94vh;overflow-y:auto;background:linear-gradient(180deg,#25334d,#121a2b);border:3px solid #090d16;border-radius:16px;padding:13px 15px;box-shadow:0 16px 40px rgba(0,0,0,.85);display:flex;flex-direction:column;gap:10px}
+.go-banner{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#dc2626,#ea580c);border:2.5px solid #090d16;border-radius:10px;padding:7px 12px;box-shadow:0 3px 0 #090d16}
 .go-banner.win{background:linear-gradient(90deg,#16a34a,#0284c7)}
-.go-title{font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 0 #090d16;letter-spacing:.6px}
+.go-title{font-size:17px;font-weight:900;color:#fff;text-shadow:0 2px 0 #090d16;letter-spacing:.6px}
 .new-rec{background:#fde047;color:#111827;font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;border:2px solid #090d16}
 .go-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:stretch}
 .go-snap{background:rgba(11,17,30,.75);border:2px solid #090d16;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:6px;text-align:center}
@@ -214,27 +215,52 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 .btn1{background:linear-gradient(180deg,#86efac,#22c55e);color:#052e16;border:2.5px solid #090d16;border-radius:10px;padding:9px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #052e16}
 .btn2{background:linear-gradient(180deg,#475569,#334155);color:#fff;border:2.5px solid #090d16;border-radius:10px;padding:9px;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #0f172a}
 
-.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px}
-.swatch{background:#111827;border:2px solid #000;border-radius:9px;padding:7px 9px;display:flex;align-items:center;gap:7px;cursor:pointer;color:#fff;font-size:11.5px;font-weight:800}
-.swatch.sel{border-color:#fbbf24;background:rgba(251,191,36,.16)}
-.cdot{width:18px;height:18px;border-radius:50%;border:2px solid #fff;flex-shrink:0}
+/* VEHICLE CUSTOMIZER */
+.cust-preview{width:100%;height:146px;border-radius:12px;border:2.5px solid #090d16;background:#0f172a;display:block}
+.slider-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}
+.sl-card{background:rgba(11,17,30,.75);border:2px solid #090d16;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.sl-head{display:flex;justify-content:space-between;font-size:11.5px;font-weight:900;color:#e2e8f0}
+.sl-val{color:#fbbf24}
+.sl-card input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer;height:18px}
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:6px}
+.swatch{background:#111827;border:2px solid #000;border-radius:9px;padding:6px 8px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#fff;font-size:11px;font-weight:800}
+.swatch.sel{border-color:#fbbf24;background:rgba(251,191,36,.18)}
+.cdot{width:17px;height:17px;border-radius:50%;border:2px solid #fff;flex-shrink:0}
 
+/* PORTRAIT & COMPACT SCREEN ADAPTATION */
 @media (max-width:640px){
   .tune-grid{grid-template-columns:repeat(2,1fr)}
-  .pcard.side{width:110px;height:110px}
-  .pcard.active{width:210px;height:152px}
-  .dtab{height:44px;font-size:11px;gap:4px}
-  .dtab.start{font-size:13px}
-  .pedal{width:80px;height:70px;padding:6px}
-  .holes span{width:10px;height:10px}
-  .gbox{width:64px;height:60px}
-  .gndl{height:22px}
-  .nitro-btn{width:44px;height:44px}
-  .fuel-box{width:112px;height:17px}
+  .pcard.side{width:96px;height:108px}
+  .pcard.active{width:205px;height:152px}
+  .dtab{height:44px;font-size:10.5px;gap:3px;padding:0 3px}
+  .dtab.start{font-size:12.5px}
   .medal-box{display:none}
   .go-grid{grid-template-columns:1fr}
   .go-acts{grid-template-columns:1fr 1fr}
   .go-acts .btn1{grid-column:1 / -1}
+}
+@media (max-width:520px){
+  .prog-bar-wrap{top:56px;width:min(240px,62vw)}
+  .pedal{width:78px;height:70px;padding:5px}
+  .holes{gap:4px 7px}
+  .holes span{width:9px;height:9px}
+  .plbl{font-size:10.5px}
+  .mid-dash{gap:6px}
+  .gbox{width:58px;height:56px}
+  .gndl{height:20px}
+  .gtit{font-size:8.5px}
+  .nitro-btn{width:42px;height:42px}
+  .fuel-box{width:108px;height:16px}
+  .m-dock{grid-template-columns:repeat(4,1fr)}
+  .dtab.start{grid-column:1 / -1;height:42px}
+}
+@media (max-height:430px){
+  .pcard.active{height:142px}
+  .pcard.side{height:104px}
+  .dtab{height:42px}
+  .pedal{height:66px;width:86px}
+  .gbox{width:62px;height:58px}
+  .nitro-btn{width:44px;height:44px}
 }
 </style>
 </head>
@@ -248,7 +274,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     <div id="scr-load">
       <canvas id="splash-cv"></canvas>
       <div class="load-top">
-        <div class="ver-tag">v2.0 (Web)</div>
+        <div class="ver-tag">v2.5 (Portrait &amp; Landscape)</div>
         <div class="ver-tag">Tap to Skip</div>
       </div>
       <div class="load-logo">
@@ -269,14 +295,15 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           <div class="mpill"><span class="mico coin">C</span><span id="m-coins">5 000</span></div>
           <div class="mpill"><span class="mico">💎</span><span id="m-gems">20</span></div>
           <div class="mpill"><span class="mico">🎨</span><span id="m-parts">15</span></div>
-          <button class="sq-btn paint" id="btn-paint" title="Paint & Driver Style">🎨</button>
+          <button class="sq-btn paint" id="btn-paint" title="Customize Wheels, Suspension, Paint & Driver">🎨 CUSTOM</button>
         </div>
         <div class="m-act-row">
           <button class="sq-btn free" id="btn-free" title="Free Coin Reward">🎁 FREE</button>
           <button class="sq-btn nitro" id="btn-buy-nitro" title="Nitro Bottles (+1 for 300 coins)">🧪 <span id="m-nitro">5</span>+</button>
           <button class="sq-btn" id="btn-tasks" title="Daily Tasks">📋</button>
           <button class="sq-btn" id="btn-trophies" title="Records & Trophies">🏆</button>
-          <button class="sq-btn" id="btn-settings" title="Settings & Rotate">⚙️</button>
+          <button class="sq-btn" id="btn-rot-menu" title="Rotate Portrait / Landscape">↻</button>
+          <button class="sq-btn" id="btn-settings" title="Settings">⚙️</button>
         </div>
       </div>
 
@@ -419,14 +446,14 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       </div>
     </div>
 
-    <!-- SUB-MODAL (PAINT / TASKS / TROPHIES / SETTINGS) -->
+    <!-- SUB-MODAL (CUSTOMIZER / TASKS / TROPHIES / SETTINGS) -->
     <div class="modal hidden" id="m-sub">
-      <div class="go-card" style="max-width:560px">
+      <div class="go-card" style="max-width:600px">
         <div class="go-banner win">
           <div class="go-title" id="sub-title">CUSTOMIZE</div>
           <button class="btn2" style="padding:4px 10px" id="sub-close">✕</button>
         </div>
-        <div id="sub-body" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div id="sub-body" style="display:flex;flex-direction:column;gap:9px"></div>
       </div>
     </div>
   </div>
@@ -456,7 +483,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
   };
 
   function shadeColor(hex, pct) {
-    const n = parseInt((hex || '#dc2626').replace('#', ''), 16);
+    const clean = (hex || '#dc2626').replace('#', '');
+    const n = parseInt(clean.length === 3 ? clean.replace(/(.)/g, '$1$1') : clean, 16) || 0xdc2626;
     const r = clamp(((n >> 16) & 255) + Math.round(255 * pct), 0, 255);
     const g = clamp(((n >> 8) & 255) + Math.round(255 * pct), 0, 255);
     const b = clamp((n & 255) + Math.round(255 * pct), 0, 255);
@@ -464,23 +492,39 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
   }
 
   const PAINTS = [
-    { id: 'default', name: 'Factory Paint', hex: null },
-    { id: 'crimson', name: 'Crimson Red', hex: '#dc2626' },
-    { id: 'cobalt', name: 'Cobalt Blue', hex: '#2563eb' },
-    { id: 'lime', name: 'Toxic Lime', hex: '#65a30d' },
-    { id: 'gold', name: 'Solar Gold', hex: '#eab308' },
-    { id: 'violet', name: 'Neon Violet', hex: '#7c3aed' },
-    { id: 'stealth', name: 'Stealth Matte', hex: '#334155' },
-    { id: 'orange', name: 'Blaze Orange', hex: '#ea580c' }
+    { id: 'default', name: 'Factory', hex: null },
+    { id: 'crimson', name: 'Crimson', hex: '#dc2626' },
+    { id: 'cobalt', name: 'Cobalt', hex: '#2563eb' },
+    { id: 'lime', name: 'Lime', hex: '#65a30d' },
+    { id: 'gold', name: 'Gold', hex: '#eab308' },
+    { id: 'violet', name: 'Violet', hex: '#7c3aed' },
+    { id: 'stealth', name: 'Stealth', hex: '#334155' },
+    { id: 'orange', name: 'Orange', hex: '#ea580c' }
+  ];
+
+  const ACCENTS = [
+    { id: 'default', name: 'Stock', hex: null },
+    { id: 'white', name: 'Racing White', hex: '#f8fafc' },
+    { id: 'gold', name: 'Gold Trim', hex: '#facc15' },
+    { id: 'cyan', name: 'Cyan Neon', hex: '#22d3ee' },
+    { id: 'red', name: 'Hot Red', hex: '#ef4444' },
+    { id: 'lime', name: 'Acid Green', hex: '#84cc16' }
+  ];
+
+  const RIM_STYLES = [
+    { id: 'alloy', name: 'Alloy 5-Spoke' },
+    { id: 'offroad', name: 'Beadlock Pro' },
+    { id: 'gold', name: 'Gold Wire' },
+    { id: 'neon', name: 'Cyber Glow' }
   ];
 
   const DRIVERS = {
-    bill: { id: 'bill', name: 'Classic Bill', icon: '🧢', desc: 'Red cap & plaid shirt', cost: 0, suit: '#dc2626', head: 'cap', hat: '#ef4444', scarf: 0 },
-    nikita: { id: 'nikita', name: 'Nikita', icon: '🟣', desc: 'Purple aero racing helmet', cost: 1000, suit: '#4c1d95', head: 'helmet', hat: '#6d28d9', scarf: 0 },
-    izzy: { id: 'izzy', name: 'Izzy Punk', icon: '⚡', desc: 'Spiky neon stunt hair', cost: 1500, suit: '#1e293b', head: 'punk', hat: '#facc15', scarf: 0 },
-    skull: { id: 'skull', name: 'Flame Skull', icon: '💀', desc: 'Skull rider with scarf', cost: 2400, suit: '#334155', head: 'skull', hat: '#fbbf24', scarf: 1 },
-    mindy: { id: 'mindy', name: 'M.I.N.D.Y.', icon: '🤖', desc: 'Cyber pilot with cyan visor', cost: 3200, suit: '#0f766e', head: 'cyber', hat: '#22d3ee', scarf: 0 },
-    duke: { id: 'duke', name: 'The Duke', icon: '👑', desc: 'Royal crown & cape', cost: 4500, suit: '#b45309', head: 'duke', hat: '#fbbf24', scarf: 1 }
+    bill: { id: 'bill', name: 'Classic Bill', icon: '🧢', desc: 'Red cap, plaid flannel & fearless grin', cost: 0, suit: '#dc2626', head: 'cap', hat: '#ef4444', scarf: 0 },
+    nikita: { id: 'nikita', name: 'Nikita', icon: '🟣', desc: 'Purple aero racing helmet & pro suit', cost: 1000, suit: '#5b21b6', head: 'helmet', hat: '#7c3aed', scarf: 0 },
+    izzy: { id: 'izzy', name: 'Izzy Punk', icon: '⚡', desc: 'Neon mohawk spikes & dark shades', cost: 1500, suit: '#1e293b', head: 'punk', hat: '#facc15', scarf: 0 },
+    skull: { id: 'skull', name: 'Flame Skull', icon: '💀', desc: 'Blazing skull & checkered scarf', cost: 2400, suit: '#334155', head: 'skull', hat: '#fbbf24', scarf: 1 },
+    mindy: { id: 'mindy', name: 'M.I.N.D.Y.', icon: '🤖', desc: 'Cybernetic android with cyan visor', cost: 3200, suit: '#0f766e', head: 'cyber', hat: '#22d3ee', scarf: 0 },
+    duke: { id: 'duke', name: 'The Duke', icon: '👑', desc: 'Jeweled gold crown, mustache & cape', cost: 4500, suit: '#b45309', head: 'duke', hat: '#fbbf24', scarf: 1 }
   };
 
   const BIOMES = {
@@ -634,22 +678,41 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
   const upgCost = (d, l) => (l >= d.max ? null : Math.round((d.base * Math.pow(1.42, l - 1)) / 50) * 50);
 
-  function getSpec(vid, u = {}, paintHex = null) {
+  function getSpec(vid, u = {}, custom = {}) {
     const b = VEHICLES[vid] || VEHICLES.car;
     const eng = u.engine || 1;
     const sus = u.suspension || 1;
     const tir = u.tires || 1;
     const awd = u.awd || 1;
+
+    const wScale = clamp(custom.wheelScale || 1.0, 0.72, 1.42);
+    const ride = clamp(custom.rideHeight || 0, -8, 16);
+    const wb = clamp(custom.wheelBase || 0, -8, 12);
+
+    const R = Math.max(9, Math.round(b.R * wScale));
+    const rest = clamp(b.rest + ride, 8, 38);
+    const minE = clamp(b.minE + ride * 0.45, 2, rest - 4);
+    const maxE = clamp(b.maxE + ride * 1.15, rest + 5, 48);
+
     return {
       ...b,
-      col: paintHex || b.col,
-      trq: b.trq * (1 + (eng - 1) * 0.085),
+      R,
+      rest,
+      minE,
+      maxE,
+      rm: { ...b.rm, x: b.rm.x - wb },
+      fm: { ...b.fm, x: b.fm.x + wb },
+      col: custom.paintHex || b.col,
+      acc: custom.accentHex || b.acc,
+      rimStyle: custom.rimStyle || 'alloy',
+      springCol: custom.accentHex || (b.id === 'monster' ? '#facc15' : '#ef4444'),
+      trq: b.trq * (1 + (eng - 1) * 0.085) * (0.9 + wScale * 0.12),
       maxW: b.maxW * (1 + (eng - 1) * 0.045),
       jet: b.jet * (1 + (eng - 1) * 0.07),
       k: b.k * (1 + (sus - 1) * 0.05),
       c: b.c * (1 + (sus - 1) * 0.07),
       airT: b.airT * (1 + (sus - 1) * 0.03),
-      gripB: b.gripMult * (1 + (tir - 1) * 0.065),
+      gripB: b.gripMult * (1 + (tir - 1) * 0.065) * (0.92 + wScale * 0.08),
       frontSplit: b.mode === '4wd' ? 0.85 + (awd - 1) * 0.035 : (awd - 1) * 0.06,
       fuel: b.fuel * (1 + (awd - 1) * 0.08)
     };
@@ -825,7 +888,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     }
   }
 
-  /* Refined 2D Vehicle Physics: smooth damped suspension, wheelie reaction torque, controllable air pitch, accurate crash physics */
   class CarPhysics {
     constructor(spec, sx = 120, ter = null) {
       this.spec = spec;
@@ -869,7 +931,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       const dt = dtC / 6;
 
       if (this.crashed) {
-        // Continue passive rigid-body settle after crash so the flipped car lands realistically on the hill!
         this.rpm *= 0.92;
         this.boosting = 0;
         for (let s = 0; s < 6; s++) this.sub(dt, 0, false, ter, true);
@@ -1052,7 +1113,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           const vn = vpx * sf2.nx + vpy * sf2.ny;
           const vt = vpx * sf2.tx + vpy * sf2.ty;
 
-          // Smooth strut damping velocity from actual relative normal speed (prevents bumpy micro-jitter!)
           const relStrutV = vpx * sx + vpy * sy;
           w.ev = w.ev * 0.78 + clamp(-relStrutV, -280, 180) * 0.22;
 
@@ -1089,7 +1149,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
             const sr = clamp(w.wo / sp.maxW, -0.5, 1);
             const driveT = sp.trq * drv * (this.boosting ? 1.35 : thr) * Math.max(0, 1 - sr * sr * 0.85);
             wt += driveT;
-            // Subtle authentic wheelie pitch-up reaction
             trq -= driveT * 0.14;
           } else if (!passiveOnly && thr < 0) {
             if (w.wo > 1.2) wt -= sp.trq * 1.25;
@@ -1371,13 +1430,24 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     }
 
     resize() {
+      const vp = this.stage.parentElement;
+      const vw = (vp && vp.clientWidth > 20) ? vp.clientWidth : (root.innerWidth || 800);
+      const vh = (vp && vp.clientHeight > 20) ? vp.clientHeight : (root.innerHeight || 480);
+
       this.stage.classList.toggle('rot', this.forceRot);
+      if (this.forceRot) {
+        this.stage.style.width = `${Math.max(420, vh)}px`;
+        this.stage.style.height = `${Math.max(280, vw)}px`;
+        this.w = Math.max(420, vh);
+        this.h = Math.max(280, vw);
+      } else {
+        this.stage.style.width = '100%';
+        this.stage.style.height = '100%';
+        this.w = Math.max(320, vw);
+        this.h = Math.max(260, vh);
+      }
+
       this.dpr = Math.min(root.devicePixelRatio || 1, 2);
-      const rect = this.stage.getBoundingClientRect();
-      const cw = this.forceRot ? Math.max(rect.height, 460) : (rect.width > 20 ? rect.width : (root.innerWidth || 800));
-      const ch = this.forceRot ? Math.max(rect.width, 320) : (rect.height > 20 ? rect.height : (root.innerHeight || 480));
-      this.w = Math.max(320, cw);
-      this.h = Math.max(260, ch);
       const tw = Math.round(this.w * this.dpr);
       const th = Math.round(this.h * this.dpr);
       if (this.cv.width !== tw || this.cv.height !== th) {
@@ -1386,13 +1456,29 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       }
     }
 
-    baseZoom() { return clamp(this.w / 820, 0.56, 1.18); }
-    reset(car) { this.cx = car.x + 135; this.cy = car.y - 25; this.cz = this.baseZoom(); this.shk = 0; }
+    isPortrait() { return this.h > this.w; }
+
+    baseZoom() {
+      // Adaptive zoom for both Portrait and Landscape!
+      if (this.isPortrait()) {
+        return clamp(this.w / 560, 0.56, 0.88);
+      }
+      return clamp(Math.min(this.w / 820, this.h / 420), 0.65, 1.18);
+    }
+
+    reset(car) {
+      this.cx = car.x + (this.isPortrait() ? 85 : 135);
+      this.cy = car.y - 25;
+      this.cz = this.baseZoom();
+      this.shk = 0;
+    }
 
     updCam(car, dt) {
       const sp = Math.hypot(car.vx, car.vy);
-      const tx = car.x + (car.crashed ? 0 : clamp(car.vx * 0.35 + 115, 85, 240));
-      const ty = car.y - 24;
+      const portrait = this.isPortrait();
+      const ahead = car.crashed ? 0 : clamp(car.vx * (portrait ? 0.24 : 0.35) + (portrait ? 75 : 115), 55, portrait ? 165 : 240);
+      const tx = car.x + ahead;
+      const ty = car.y - (portrait ? 10 : 24);
       const bz = this.baseZoom();
       const tz = bz * (1 - Math.min(0.22, sp / 2600) - (!car.rear.g && !car.front.g ? 0.08 : 0));
       const lr = 1 - Math.exp(-6.5 * dt);
@@ -1423,8 +1509,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         const sctx = snap.getContext('2d');
         if (!sctx || !sctx.drawImage) return '';
 
-        const sxCenter = (this.w * 0.34 + (car.x - this.cx) * this.cz) * this.dpr;
-        const syCenter = (this.h * 0.58 + (car.y - this.cy) * this.cz) * this.dpr;
+        const anchorX = this.isPortrait() ? 0.42 : 0.34;
+        const anchorY = this.isPortrait() ? 0.52 : 0.56;
+        const sxCenter = (this.w * anchorX + (car.x - this.cx) * this.cz) * this.dpr;
+        const syCenter = (this.h * anchorY + (car.y - this.cy) * this.cz) * this.dpr;
         const cropW = Math.min(this.cv.width, 320 * this.dpr);
         const cropH = Math.min(this.cv.height, 190 * this.dpr);
         const sx = clamp(sxCenter - cropW * 0.5, 0, Math.max(0, this.cv.width - cropW));
@@ -1497,14 +1585,9 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         const ex = w * 0.22;
         const ey = h * 0.2;
         c.fillStyle = '#2563eb';
-        c.beginPath();
-        c.arc(ex, ey, 16, 0, 6.283);
-        c.fill();
+        c.beginPath(); c.arc(ex, ey, 16, 0, 6.283); c.fill();
         c.fillStyle = '#4ade80';
-        c.beginPath();
-        c.arc(ex - 4, ey - 3, 6, 0, 6.283);
-        c.arc(ex + 5, ey + 4, 5, 0, 6.283);
-        c.fill();
+        c.beginPath(); c.arc(ex - 4, ey - 3, 6, 0, 6.283); c.arc(ex + 5, ey + 4, 5, 0, 6.283); c.fill();
       }
 
       if (b.clouds) {
@@ -1538,15 +1621,18 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
       const kx = this.shk ? (Math.random() - 0.5) * this.shk * 2 : 0;
       const ky = this.shk ? (Math.random() - 0.5) * this.shk * 2 : 0;
+      const anchorX = this.isPortrait() ? 0.42 : 0.34;
+      const anchorY = this.isPortrait() ? 0.52 : 0.56;
+
       c.save();
-      c.translate(w * 0.34 + kx, h * 0.58 + ky);
+      c.translate(w * anchorX + kx, h * anchorY + ky);
       c.scale(this.cz, this.cz);
       c.translate(-this.cx, -this.cy);
 
-      const hw = (w * 0.8) / this.cz;
+      const hw = (w * 0.85) / this.cz;
       const vL = this.cx - hw - 120;
       const vR = this.cx + hw + 180;
-      const vB = this.cy + (h * 0.75) / this.cz + 260;
+      const vB = this.cy + (h * 0.78) / this.cz + 260;
 
       if (b.isDrag) {
         const gStart = Math.floor(vL / 180) * 180;
@@ -1599,16 +1685,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           const y2 = ter.getH(x2);
           c.strokeStyle = b.br;
           c.lineWidth = 10;
-          c.beginPath();
-          c.moveTo(x1, y1 + 4);
-          c.lineTo(x2, y2 + 4);
-          c.stroke();
+          c.beginPath(); c.moveTo(x1, y1 + 4); c.lineTo(x2, y2 + 4); c.stroke();
           c.strokeStyle = '#d97706';
           c.lineWidth = 2.5;
-          c.beginPath();
-          c.moveTo(x1 + 1, y1);
-          c.lineTo(x2 - 1, y2);
-          c.stroke();
+          c.beginPath(); c.moveTo(x1 + 1, y1); c.lineTo(x2 - 1, y2); c.stroke();
         }
       }
 
@@ -1624,12 +1704,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           for (let k = 0; k < 3; k++) {
             const wd = 26 - k * 6;
             const yy = -28 - k * 17;
-            c.beginPath();
-            c.moveTo(-wd, yy);
-            c.lineTo(0, yy - 26);
-            c.lineTo(wd, yy);
-            c.closePath();
-            c.fill();
+            c.beginPath(); c.moveTo(-wd, yy); c.lineTo(0, yy - 26); c.lineTo(wd, yy); c.closePath(); c.fill();
           }
         } else if (b.prop === 'cacti') {
           c.fillStyle = '#15803d';
@@ -1641,23 +1716,14 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           c.strokeStyle = '#090d16';
           c.lineWidth = 2;
           for (let ty = 0; ty < 3; ty++) {
-            this.rr(c, -14, -10 - ty * 9, 28, 8, 3);
-            c.fill();
-            c.stroke();
+            this.rr(c, -14, -10 - ty * 9, 28, 8, 3); c.fill(); c.stroke();
           }
         } else if (b.prop === 'alien') {
-          c.fillStyle = '#7e22ce';
-          c.fillRect(-4, -26, 8, 28);
-          c.fillStyle = '#e879f9';
-          c.beginPath();
-          c.arc(0, -28, 16, Math.PI, 0);
-          c.fill();
+          c.fillStyle = '#7e22ce'; c.fillRect(-4, -26, 8, 28);
+          c.fillStyle = '#e879f9'; c.beginPath(); c.arc(0, -28, 16, Math.PI, 0); c.fill();
         } else {
           c.fillStyle = '#64748b';
-          c.beginPath();
-          c.arc(-6, -3, 8, Math.PI, 0);
-          c.arc(8, -2, 5, Math.PI, 0);
-          c.fill();
+          c.beginPath(); c.arc(-6, -3, 8, Math.PI, 0); c.arc(8, -2, 5, Math.PI, 0); c.fill();
         }
         c.restore();
       }
@@ -1669,18 +1735,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         if (mx < vL || mx > vR) continue;
         c.save();
         c.translate(mx, ter.getH(mx));
-        c.fillStyle = '#64748b';
-        c.fillRect(-2, -46, 4, 48);
-        c.fillStyle = '#0f172a';
-        c.strokeStyle = '#fbbf24';
-        c.lineWidth = 2.5;
-        this.rr(c, -23, -66, 46, 21, 5);
-        c.fill();
-        c.stroke();
-        c.fillStyle = '#fef3c7';
-        c.font = '900 11px system-ui,sans-serif';
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
+        c.fillStyle = '#64748b'; c.fillRect(-2, -46, 4, 48);
+        c.fillStyle = '#0f172a'; c.strokeStyle = '#fbbf24'; c.lineWidth = 2.5;
+        this.rr(c, -23, -66, 46, 21, 5); c.fill(); c.stroke();
+        c.fillStyle = '#fef3c7'; c.font = '900 11px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(`${m}m`, 0, -55);
         c.restore();
       }
@@ -1708,14 +1766,8 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           const py = gy + 34 + r * 52 + hashInt(cx, r + 19) * 30;
           if (py > vB) continue;
           const rd = 11 + hashInt(cx, r + 53) * 14;
-          c.fillStyle = b.crat;
-          c.beginPath();
-          c.arc(px, py, rd, 0, 6.283);
-          c.fill();
-          c.fillStyle = 'rgba(255,255,255,.07)';
-          c.beginPath();
-          c.arc(px + 2, py + 2, rd * 0.72, 0, 6.283);
-          c.fill();
+          c.fillStyle = b.crat; c.beginPath(); c.arc(px, py, rd, 0, 6.283); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.07)'; c.beginPath(); c.arc(px + 2, py + 2, rd * 0.72, 0, 6.283); c.fill();
         }
       }
 
@@ -1741,12 +1793,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         for (let x = x0; x <= x1; x += 36) {
           if (ter.onBridge(x)) continue;
           const gy = ter.groundH(x);
-          c.beginPath();
-          c.moveTo(x - 5, gy + 2);
-          c.lineTo(x - 1, gy - 7);
-          c.lineTo(x + 3, gy + 2);
-          c.fill();
-          c.stroke();
+          c.beginPath(); c.moveTo(x - 5, gy + 2); c.lineTo(x - 1, gy - 7); c.lineTo(x + 3, gy + 2); c.fill(); c.stroke();
         }
       }
 
@@ -1756,58 +1803,23 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         c.translate(p.x, p.y + Math.sin(t * 3.5 + p.bob) * 3.5);
         if (p.type === 'coin') {
           c.fillStyle = p.val >= 500 ? '#f59e0b' : p.val >= 100 ? '#fbbf24' : '#fde047';
-          c.strokeStyle = '#111827';
-          c.lineWidth = 2.5;
-          c.beginPath();
-          c.arc(0, 0, 14, 0, 6.283);
-          c.fill();
-          c.stroke();
-          c.strokeStyle = '#b45309';
-          c.lineWidth = 1.5;
-          c.beginPath();
-          c.arc(0, 0, 10, 0, 6.283);
-          c.stroke();
-          c.fillStyle = '#78350f';
-          c.font = '900 10px system-ui,sans-serif';
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
+          c.strokeStyle = '#111827'; c.lineWidth = 2.5;
+          c.beginPath(); c.arc(0, 0, 14, 0, 6.283); c.fill(); c.stroke();
+          c.strokeStyle = '#b45309'; c.lineWidth = 1.5;
+          c.beginPath(); c.arc(0, 0, 10, 0, 6.283); c.stroke();
+          c.fillStyle = '#78350f'; c.font = '900 10px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
           c.fillText(String(p.val), 0, 1);
         } else if (p.type === 'gem') {
-          c.fillStyle = '#38bdf8';
-          c.strokeStyle = '#111827';
-          c.lineWidth = 2.4;
-          c.beginPath();
-          c.moveTo(-10, -5);
-          c.lineTo(-5, -11);
-          c.lineTo(5, -11);
-          c.lineTo(10, -5);
-          c.lineTo(0, 11);
-          c.closePath();
-          c.fill();
-          c.stroke();
+          c.fillStyle = '#38bdf8'; c.strokeStyle = '#111827'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(-10, -5); c.lineTo(-5, -11); c.lineTo(5, -11); c.lineTo(10, -5); c.lineTo(0, 11); c.closePath(); c.fill(); c.stroke();
           c.fillStyle = 'rgba(255,255,255,.55)';
-          c.beginPath();
-          c.moveTo(-4, -9);
-          c.lineTo(3, -9);
-          c.lineTo(0, 5);
-          c.closePath();
-          c.fill();
+          c.beginPath(); c.moveTo(-4, -9); c.lineTo(3, -9); c.lineTo(0, 5); c.closePath(); c.fill();
         } else {
-          c.fillStyle = '#dc2626';
-          c.strokeStyle = '#111827';
-          c.lineWidth = 2.6;
-          this.rr(c, -13, -14, 26, 28, 4);
-          c.fill();
-          c.stroke();
-          c.fillStyle = '#fbbf24';
-          c.fillRect(-10, -19, 7, 6);
-          c.strokeRect(-10, -19, 7, 6);
-          c.fillStyle = '#111827';
-          c.fillRect(-5, -9, 10, 12);
-          c.fillStyle = '#fef08a';
-          c.font = '900 7.5px system-ui,sans-serif';
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
+          c.fillStyle = '#dc2626'; c.strokeStyle = '#111827'; c.lineWidth = 2.6;
+          this.rr(c, -13, -14, 26, 28, 4); c.fill(); c.stroke();
+          c.fillStyle = '#fbbf24'; c.fillRect(-10, -19, 7, 6); c.strokeRect(-10, -19, 7, 6);
+          c.fillStyle = '#111827'; c.fillRect(-5, -9, 10, 12);
+          c.fillStyle = '#fef08a'; c.font = '900 7.5px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
           c.fillText('FUEL', 0, -3);
         }
         c.restore();
@@ -1835,29 +1847,19 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       } else {
         this.drawStrut(c, car, car.rear);
         this.drawStrut(c, car, car.front);
-        this.drawWheel(c, car.rear.wx, car.rear.wy, car.rear.wa, car.spec.R, car.spec.id);
-        this.drawWheel(c, car.front.wx, car.front.wy, car.front.wa, car.spec.R, car.spec.id);
+        this.drawWheel(c, car.rear.wx, car.rear.wy, car.rear.wa, car.spec.R, car.spec);
+        this.drawWheel(c, car.front.wx, car.front.wy, car.front.wa, car.spec.R, car.spec);
       }
       c.save();
       c.translate(car.x, car.y);
       c.rotate(car.ang);
 
       if (!car.crashed && ((car.spec.jet && inp && inp.gas && car.fuel > 0) || car.boosting)) {
-        const fl = 30 + Math.random() * 34;
+        const fl = 32 + Math.random() * 34;
         c.fillStyle = '#38bdf8';
-        c.beginPath();
-        c.moveTo(-48, -9);
-        c.lineTo(-48 - fl, -2);
-        c.lineTo(-48, 5);
-        c.closePath();
-        c.fill();
+        c.beginPath(); c.moveTo(-48, -10); c.lineTo(-48 - fl, -2); c.lineTo(-48, 6); c.closePath(); c.fill();
         c.fillStyle = '#fde047';
-        c.beginPath();
-        c.moveTo(-48, -5);
-        c.lineTo(-48 - fl * 0.65, -2);
-        c.lineTo(-48, 1);
-        c.closePath();
-        c.fill();
+        c.beginPath(); c.moveTo(-48, -6); c.lineTo(-48 - fl * 0.65, -2); c.lineTo(-48, 2); c.closePath(); c.fill();
       }
       this.drawDriver(c, car, drv, t);
       this.drawBody(c, car.spec, inp && inp.brake, t);
@@ -1886,11 +1888,11 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.lineTo(rX + nx * R, rY + ny * R);
       c.arc(rX, rY, R, ang + Math.PI / 2, ang + (Math.PI * 3) / 2);
       c.closePath();
-      c.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      c.fillStyle = 'rgba(15, 23, 42, 0.78)';
       c.fill();
       c.stroke();
 
-      c.strokeStyle = '#94a3b8';
+      c.strokeStyle = car.spec.springCol || '#94a3b8';
       c.lineWidth = 2.6;
       const phase = ((car.rear.wa * R) % 13 + 13) % 13;
       const len = Math.hypot(dx, dy) || 1;
@@ -1909,7 +1911,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
       for (let k = 0; k < 4; k++) {
         const u = k / 3;
-        this.drawWheel(c, rX + dx * u, rY + dy * u, car.rear.wa + k * 0.4, R - 2, 'tank');
+        this.drawWheel(c, rX + dx * u, rY + dy * u, car.rear.wa + k * 0.4, R - 2, car.spec);
       }
     }
 
@@ -1921,50 +1923,51 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.save();
       c.translate(mw.x, mw.y);
       c.rotate(Math.atan2(dy, dx));
-      c.strokeStyle = '#090d16';
-      c.lineWidth = 7;
+      // Outer shock absorber body
+      c.strokeStyle = '#090d16'; c.lineWidth = 8;
       c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
-      c.strokeStyle = '#cbd5e1';
-      c.lineWidth = 3.5;
+      c.strokeStyle = '#94a3b8'; c.lineWidth = 4;
       c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
-      c.strokeStyle = car.spec.id === 'monster' ? '#facc15' : '#ef4444';
-      c.lineWidth = 2.4;
+      // Upper piston sleeve
+      c.strokeStyle = '#334155'; c.lineWidth = 6.5;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(len * 0.46, 0); c.stroke();
+      // Coiled spring
+      c.strokeStyle = car.spec.springCol || '#ef4444';
+      c.lineWidth = 2.6;
       c.beginPath();
       c.moveTo(3, 0);
       const st = (len - 6) / 8;
-      for (let i = 0; i < 8; i++) c.lineTo(3 + (i + 0.5) * st, i % 2 ? -4.8 : 4.8);
+      for (let i = 0; i < 8; i++) c.lineTo(3 + (i + 0.5) * st, i % 2 ? -5 : 5);
       c.lineTo(len - 3, 0);
       c.stroke();
       c.restore();
     }
 
-    drawWheel(c, wx, wy, wa, R, id) {
+    drawWheel(c, wx, wy, wa, R, sp) {
+      const id = sp.id;
+      const rim = sp.rimStyle || 'alloy';
       const tc = id === 'monster' ? 14 : id === 'tank' ? 8 : 12;
       c.save();
       c.translate(wx, wy);
       c.rotate(wa);
 
-      if (id === 'automobile') {
+      if (id === 'automobile' && rim === 'alloy') {
         c.fillStyle = '#0f172a';
         c.beginPath(); c.arc(0, 0, R + 1.5, 0, 6.283); c.fill();
-        c.strokeStyle = '#92400e';
-        c.lineWidth = 3.5;
+        c.strokeStyle = '#92400e'; c.lineWidth = 3.5;
         c.beginPath(); c.arc(0, 0, R - 3, 0, 6.283); c.stroke();
-        c.strokeStyle = '#d97706';
-        c.lineWidth = 2.2;
+        c.strokeStyle = '#d97706'; c.lineWidth = 2.2;
         for (let i = 0; i < 10; i++) {
           const a = (i / 10) * 6.283;
           c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * (R - 3), Math.sin(a) * (R - 3)); c.stroke();
         }
-        c.fillStyle = '#fbbf24';
-        c.strokeStyle = '#090d16';
-        c.lineWidth = 1.5;
+        c.fillStyle = '#fbbf24'; c.strokeStyle = '#090d16'; c.lineWidth = 1.5;
         c.beginPath(); c.arc(0, 0, R * 0.24, 0, 6.283); c.fill(); c.stroke();
         c.restore();
         return;
       }
 
-      // Outer tire + deep tread lugs
+      // Outer tire & chunky lugs
       c.fillStyle = '#090d16';
       c.beginPath(); c.arc(0, 0, R + 1.2, 0, 6.283); c.fill();
       if (id !== 'tank') {
@@ -1972,124 +1975,171 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           c.save();
           c.rotate((i / tc) * 6.283);
           c.fillStyle = '#0f172a';
-          c.fillRect(R - 2.5, -3, 4.5, 6);
+          c.fillRect(R - 2.6, -3, 4.6, 6);
           c.restore();
         }
       }
       // Sidewall ring
       c.fillStyle = id === 'tank' ? '#365314' : '#334155';
       c.beginPath(); c.arc(0, 0, R - 2.6, 0, 6.283); c.fill();
-      c.strokeStyle = id === 'monster' ? '#facc15' : '#475569';
-      c.lineWidth = id === 'monster' ? 2 : 1.2;
-      c.beginPath(); c.arc(0, 0, R - 4.5, 0, 6.283); c.stroke();
+      c.strokeStyle = rim === 'neon' ? '#22d3ee' : rim === 'offroad' ? (sp.acc || '#facc15') : '#475569';
+      c.lineWidth = rim === 'neon' || rim === 'offroad' ? 2.4 : 1.3;
+      c.beginPath(); c.arc(0, 0, R - 4.4, 0, 6.283); c.stroke();
 
-      // Metallic alloy rim + 5 spokes + lug bolts
-      c.fillStyle = id === 'tank' ? '#65a30d' : '#e2e8f0';
-      c.strokeStyle = '#090d16';
+      // Brake disc visible behind spokes
+      c.fillStyle = '#94a3b8';
+      c.beginPath(); c.arc(0, 0, R * 0.56, 0, 6.283); c.fill();
+      // Red brake caliper
+      c.fillStyle = '#ef4444';
+      c.fillRect(R * 0.22, -R * 0.26, R * 0.22, R * 0.28);
+
+      // Rim finish
+      const rimFill = rim === 'gold' ? '#fbbf24' : rim === 'neon' ? '#0f172a' : id === 'tank' ? '#65a30d' : '#e2e8f0';
+      c.fillStyle = rimFill;
+      c.strokeStyle = rim === 'neon' ? '#22d3ee' : '#090d16';
       c.lineWidth = 2;
-      c.beginPath(); c.arc(0, 0, R * 0.56, 0, 6.283); c.fill(); c.stroke();
-      c.fillStyle = '#475569';
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * 6.283;
-        c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R * 0.44, a, a + 0.52); c.closePath(); c.fill();
+      c.beginPath(); c.arc(0, 0, R * 0.54, 0, 6.283); c.fill(); c.stroke();
+
+      c.fillStyle = rim === 'neon' ? '#22d3ee' : rim === 'gold' ? '#92400e' : '#334155';
+      const spokes = rim === 'offroad' ? 6 : 5;
+      for (let i = 0; i < spokes; i++) {
+        const a = (i / spokes) * 6.283;
+        c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R * 0.44, a, a + 0.44); c.closePath(); c.fill();
       }
-      c.fillStyle = '#0f172a';
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * 6.283 + 0.25;
-        c.beginPath(); c.arc(Math.cos(a) * R * 0.28, Math.sin(a) * R * 0.28, 1.3, 0, 6.283); c.fill();
-      }
-      c.fillStyle = id === 'monster' ? '#facc15' : id === 'tank' ? '#111827' : '#ef4444';
-      c.beginPath(); c.arc(0, 0, R * 0.17, 0, 6.283); c.fill();
+      // Hub & lug nuts
+      c.fillStyle = sp.springCol || '#ef4444';
+      c.beginPath(); c.arc(0, 0, R * 0.18, 0, 6.283); c.fill();
       c.restore();
     }
 
     drawDriver(c, car, drv, t = 0) {
       const hd = car.spec.head;
       const d = drv || DRIVERS.bill;
+      const airborne = !car.rear.g && !car.front.g;
       c.save();
       c.translate(hd.x, hd.y + 12);
       c.rotate(car.lean);
+
+      // Flowing cape / racing scarf
       if (d.scarf) {
-        c.fillStyle = '#e2e8f0';
-        c.strokeStyle = '#111827';
-        c.lineWidth = 1.5;
+        c.fillStyle = d.id === 'duke' ? '#dc2626' : '#f1f5f9';
+        c.strokeStyle = '#090d16';
+        c.lineWidth = 1.6;
         c.beginPath();
         c.moveTo(-6, -10);
-        c.lineTo(-22, -6 + Math.sin(t * 14) * 2);
-        c.lineTo(-19, Math.sin(t * 14) * 2);
-        c.lineTo(-5, -6);
+        c.quadraticCurveTo(-16, -12 + Math.sin(t * 14) * 3, -25, -5 + Math.sin(t * 14) * 4);
+        c.lineTo(-21, 1 + Math.sin(t * 14) * 3);
+        c.lineTo(-5, -5);
         c.closePath();
         c.fill();
         c.stroke();
       }
-      // Torso + plaid detail for Bill
-      c.fillStyle = d.suit;
+
+      // Sculpted torso + collar + belt
+      const tGrad = c.createLinearGradient(0, -11, 0, 4);
+      tGrad.addColorStop(0, d.suit);
+      tGrad.addColorStop(1, shadeColor(d.suit, -0.22));
+      c.fillStyle = tGrad;
       c.strokeStyle = '#090d16';
-      c.lineWidth = 2;
-      this.rr(c, -7, -11, 14, 15, 4);
+      c.lineWidth = 2.2;
+      this.rr(c, -7.5, -11, 15, 16, 4.5);
       c.fill();
       c.stroke();
+
       if (d.id === 'bill') {
-        c.strokeStyle = 'rgba(0,0,0,.32)';
-        c.lineWidth = 1.5;
-        c.beginPath(); c.moveTo(-6, -5); c.lineTo(6, -5); c.moveTo(0, -10); c.lineTo(0, 3); c.stroke();
+        // Classic red/black plaid lines + collar
+        c.strokeStyle = 'rgba(15,23,42,.45)';
+        c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(-6.5, -6); c.lineTo(6.5, -6); c.moveTo(-6.5, -1); c.lineTo(6.5, -1); c.moveTo(0, -10); c.lineTo(0, 4); c.stroke();
+        c.fillStyle = '#e2e8f0'; c.fillRect(-3, -11, 6, 3);
+      } else if (d.id === 'mindy') {
+        c.fillStyle = '#22d3ee'; c.fillRect(-4, -8, 8, 3);
       }
-      // Arm gripping wheel/bars
+
+      // Forearm & gloved hand reaching forward
       c.strokeStyle = d.suit;
-      c.lineWidth = 5;
+      c.lineWidth = 5.2;
       c.lineCap = 'round';
       c.beginPath(); c.moveTo(2, -7); c.lineTo(15, -2); c.stroke();
-      c.fillStyle = '#fed7aa';
-      c.beginPath(); c.arc(15, -2, 2.5, 0, 6.283); c.fill();
+      c.fillStyle = d.id === 'mindy' ? '#334155' : '#1e293b';
+      c.strokeStyle = '#090d16'; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(15, -2, 2.9, 0, 6.283); c.fill(); c.stroke();
 
+      // Neck
+      c.fillStyle = d.head === 'skull' ? '#fde047' : '#fdba74';
+      c.fillRect(-3, -13, 6, 4);
+
+      // Detailed Character Heads
       if (d.head === 'skull') {
-        c.fillStyle = '#fde047';
-        c.strokeStyle = '#ea580c';
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(0, -16, hd.r + 1, 0, 6.283); c.fill(); c.stroke();
-        c.fillStyle = '#111827';
-        c.beginPath(); c.arc(3, -17, 2.4, 0, 6.283); c.fill();
-      } else if (d.head === 'cap') {
-        c.fillStyle = '#fed7aa';
-        c.strokeStyle = '#090d16';
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
-        c.fillStyle = '#ef4444';
-        c.beginPath(); c.arc(0, -17, hd.r + 1, Math.PI, 0); c.fill(); c.stroke();
-        c.fillRect(0, -20, 12, 3.5); c.strokeRect(0, -20, 12, 3.5);
+        c.fillStyle = '#fef08a'; c.strokeStyle = '#ea580c'; c.lineWidth = 2.2;
+        c.beginPath(); c.arc(0, -17, hd.r + 1, 0, 6.283); c.fill(); c.stroke();
+        // Jaw + teeth
+        c.fillRect(-4, -12, 9, 4.5); c.strokeRect(-4, -12, 9, 4.5);
         c.fillStyle = '#090d16';
-        c.beginPath(); c.arc(4, -15, 1.6, 0, 6.283); c.fill();
+        c.beginPath(); c.arc(3.8, -18, 2.7, 0, 6.283); c.fill();
+        c.fillStyle = '#f97316';
+        c.beginPath(); c.arc(4.2, -18, 1.2, 0, 6.283); c.fill();
+      } else if (d.head === 'cap') {
+        // Face + ear + Bill nose + stubble + red cap
+        c.fillStyle = '#fed7aa'; c.strokeStyle = '#090d16'; c.lineWidth = 2.1;
+        c.beginPath(); c.arc(0, -17, hd.r, 0, 6.283); c.fill(); c.stroke();
+        // Big cartoon nose
+        c.fillStyle = '#fb923c';
+        c.beginPath(); c.arc(hd.r - 0.5, -15.5, 3.2, 0, 6.283); c.fill(); c.stroke();
+        // Eye (focused / shocked / dizzy)
+        c.fillStyle = '#fff'; c.beginPath(); c.arc(4.5, -18.5, 2.5, 0, 6.283); c.fill();
+        c.fillStyle = '#090d16';
+        if (car.crashed) {
+          c.font = '900 7px sans-serif'; c.fillText('✕', 2.2, -16);
+        } else {
+          c.beginPath(); c.arc(airborne ? 5.2 : 5, -18.5, airborne ? 1.5 : 1.2, 0, 6.283); c.fill();
+        }
+        // Smile / jaw
+        c.strokeStyle = '#7c2d12'; c.lineWidth = 1.4;
+        c.beginPath(); c.arc(4, -13, 3.5, 0.1, 1.4); c.stroke();
+        // Red Cap + White patch + Brim
+        c.fillStyle = '#ef4444'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
+        c.beginPath(); c.arc(0, -18.5, hd.r + 0.8, Math.PI, 0); c.fill(); c.stroke();
+        c.fillStyle = '#fff'; c.fillRect(1, -24, 5, 4);
+        c.fillStyle = '#dc2626'; this.rr(c, 1, -21, 12.5, 3.6, 1.5); c.fill(); c.stroke();
       } else if (d.head === 'punk') {
-        c.fillStyle = '#fed7aa';
-        c.strokeStyle = '#090d16';
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
+        c.fillStyle = '#fed7aa'; c.strokeStyle = '#090d16'; c.lineWidth = 2.1;
+        c.beginPath(); c.arc(0, -17, hd.r, 0, 6.283); c.fill(); c.stroke();
+        // Neon mohawk spikes
         c.fillStyle = '#facc15';
         c.beginPath();
-        c.moveTo(-8, -22); c.lineTo(-3, -31); c.lineTo(2, -24); c.lineTo(7, -30); c.lineTo(9, -20);
-        c.closePath();
-        c.fill(); c.stroke();
+        c.moveTo(-9, -22); c.lineTo(-7, -32); c.lineTo(-2, -25); c.lineTo(1, -34); c.lineTo(5, -25); c.lineTo(9, -31); c.lineTo(9, -20);
+        c.closePath(); c.fill(); c.stroke();
+        // Cool shades
+        c.fillStyle = '#0f172a'; this.rr(c, 1.5, -20.5, 8.5, 4.5, 1.5); c.fill();
       } else if (d.head === 'duke') {
-        c.fillStyle = '#fed7aa';
-        c.strokeStyle = '#090d16';
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
-        c.fillStyle = '#fbbf24';
+        c.fillStyle = '#fed7aa'; c.strokeStyle = '#090d16'; c.lineWidth = 2.1;
+        c.beginPath(); c.arc(0, -17, hd.r, 0, 6.283); c.fill(); c.stroke();
+        // Mustache
+        c.fillStyle = '#78350f';
+        c.beginPath(); c.ellipse(5.5, -14, 5, 2, 0.2, 0, 6.283); c.fill();
+        // Eye
+        c.fillStyle = '#090d16'; c.beginPath(); c.arc(4.5, -18.5, 1.5, 0, 6.283); c.fill();
+        // Jeweled gold crown
+        c.fillStyle = '#fbbf24'; c.strokeStyle = '#090d16'; c.lineWidth = 1.8;
         c.beginPath();
-        c.moveTo(-9, -22); c.lineTo(-9, -31); c.lineTo(-3, -26); c.lineTo(0, -32); c.lineTo(4, -26); c.lineTo(9, -31); c.lineTo(9, -22);
-        c.closePath();
-        c.fill(); c.stroke();
+        c.moveTo(-9, -23); c.lineTo(-9, -33); c.lineTo(-3, -27); c.lineTo(0, -34); c.lineTo(4, -27); c.lineTo(9, -33); c.lineTo(9, -23);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#ef4444'; c.beginPath(); c.arc(0, -26.5, 1.8, 0, 6.283); c.fill();
       } else {
-        c.fillStyle = d.hat;
-        c.strokeStyle = '#090d16';
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(0, -16, hd.r, 0, 6.283); c.fill(); c.stroke();
-        c.fillStyle = d.head === 'cyber' ? '#38bdf8' : '#0f172a';
-        this.rr(c, 1, -20, 8.5, 6, 2);
-        c.fill();
+        // Aero Helmet (Nikita) or Cyber Android (M.I.N.D.Y.)
+        const hGrad = c.createLinearGradient(0, -27, 0, -8);
+        hGrad.addColorStop(0, shadeColor(d.hat, 0.16));
+        hGrad.addColorStop(1, d.hat);
+        c.fillStyle = hGrad; c.strokeStyle = '#090d16'; c.lineWidth = 2.1;
+        c.beginPath(); c.arc(0, -17, hd.r + 0.8, 0, 6.283); c.fill(); c.stroke();
+        // Visor + specular glint
+        c.fillStyle = d.head === 'cyber' ? '#22d3ee' : '#0f172a';
+        this.rr(c, 1, -21, 9.2, 6.2, 2.2); c.fill(); c.stroke();
+        c.fillStyle = 'rgba(255,255,255,.55)';
+        c.beginPath(); c.moveTo(2.5, -20); c.lineTo(8, -20); c.lineTo(4.5, -16.5); c.closePath(); c.fill();
       }
 
-      // Dizzy stars when crashed!
       if (car.crashed) {
         c.fillStyle = '#fde047';
         c.strokeStyle = '#090d16';
@@ -2097,7 +2147,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         c.font = '900 10px system-ui,sans-serif';
         for (let i = 0; i < 3; i++) {
           const a = t * 6 + (i * Math.PI * 2) / 3;
-          c.fillText('★', Math.cos(a) * 14, -29 + Math.sin(a) * 4);
+          c.fillText('★', Math.cos(a) * 14, -31 + Math.sin(a) * 4);
         }
       }
       c.restore();
@@ -2105,110 +2155,97 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
     drawBody(c, sp, braking, t) {
       c.lineJoin = 'round';
-      const darkCol = shadeColor(sp.col, -0.18);
+      const darkCol = shadeColor(sp.col, -0.2);
+      const hiCol = shadeColor(sp.col, 0.16);
       const grad = c.createLinearGradient(0, -34, 0, 10);
-      grad.addColorStop(0, sp.col);
+      grad.addColorStop(0, hiCol);
+      grad.addColorStop(0.45, sp.col);
       grad.addColorStop(1, darkCol);
 
       if (sp.id === 'car') {
-        // Rear spare tire
         c.fillStyle = '#1e293b'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
         this.rr(c, -49, -11, 7, 16, 2); c.fill(); c.stroke();
-        // Tubular roll bar behind driver
+        // Roll bar
         c.strokeStyle = '#090d16'; c.lineWidth = 4.5;
         c.beginPath(); c.moveTo(-22, -9); c.lineTo(-26, -28); c.lineTo(-15, -28); c.stroke();
-        c.strokeStyle = '#94a3b8'; c.lineWidth = 2;
+        c.strokeStyle = sp.acc || '#94a3b8'; c.lineWidth = 2;
         c.beginPath(); c.moveTo(-22, -9); c.lineTo(-26, -28); c.lineTo(-15, -28); c.stroke();
         // Whip antenna
         c.strokeStyle = '#090d16'; c.lineWidth = 2.2;
         const tipX = -43 + Math.sin(t * 7) * 3;
         c.beginPath(); c.moveTo(-40, -10); c.quadraticCurveTo(-48, -24, tipX, -39); c.stroke();
         c.fillStyle = '#ef4444'; c.beginPath(); c.arc(tipX, -39, 2.5, 0, 6.283); c.fill();
-        // Jeep body + wheel wells + chrome grille
+        // Body
         c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.6;
         c.beginPath();
         c.moveTo(-44, 6); c.lineTo(-44, -10); c.lineTo(-18, -10); c.lineTo(-14, -3);
         c.lineTo(14, -3); c.lineTo(18, -11); c.lineTo(45, -8); c.lineTo(47, 6);
         c.closePath(); c.fill(); c.stroke();
-        // Racing stripe & fender flares
-        c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(-42, -5, 86, 2.5);
+        // Accent stripe + fender flares
+        c.fillStyle = sp.acc || '#f8fafc'; c.fillRect(-42, -5, 86, 2.8);
         c.fillStyle = '#1e293b';
         this.rr(c, -46, 2, 16, 6, 3); c.fill(); c.stroke();
         this.rr(c, 30, 2, 16, 6, 3); c.fill(); c.stroke();
-        // Windshield + steering wheel
+        // Windshield + steering wheel + grille
         c.strokeStyle = '#090d16'; c.lineWidth = 3.5;
         c.beginPath(); c.moveTo(16, -10); c.lineTo(24, -24); c.stroke();
         c.strokeStyle = '#38bdf8'; c.lineWidth = 1.6;
         c.beginPath(); c.moveTo(17, -11); c.lineTo(23, -22); c.stroke();
         c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
         c.beginPath(); c.moveTo(9, -4); c.lineTo(6, -12); c.stroke();
-        // Headlight
         c.fillStyle = '#fef08a'; c.strokeStyle = '#090d16'; c.lineWidth = 1.6;
         c.beginPath(); c.arc(46, -4, 3.8, 0, 6.283); c.fill(); c.stroke();
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-46, -8, 4, 7); }
 
       } else if (sp.id === 'automobile') {
-        // Fringed carriage canopy + brass pillars
         c.fillStyle = '#78350f'; c.strokeStyle = '#090d16'; c.lineWidth = 2.4;
         this.rr(c, -30, -39, 40, 7, 2); c.fill(); c.stroke();
-        c.strokeStyle = '#d97706'; c.lineWidth = 2.5;
+        c.strokeStyle = sp.acc || '#d97706'; c.lineWidth = 2.5;
         c.beginPath(); c.moveTo(-25, -32); c.lineTo(-28, -11); c.moveTo(6, -32); c.lineTo(8, -11); c.stroke();
-        // Vintage body + brass radiator
         c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
         c.beginPath();
         c.moveTo(-42, 6); c.lineTo(-42, -16); c.lineTo(-18, -16); c.lineTo(-14, -5);
         c.lineTo(14, -5); c.lineTo(20, -14); c.lineTo(42, -10); c.lineTo(44, 6);
         c.closePath(); c.fill(); c.stroke();
-        c.fillStyle = '#fbbf24'; c.fillRect(39, -10, 5, 16); c.strokeRect(39, -10, 5, 16);
+        c.fillStyle = sp.acc || '#fbbf24'; c.fillRect(39, -10, 5, 16); c.strokeRect(39, -10, 5, 16);
         c.beginPath(); c.arc(45, -9, 4.5, 0, 6.283); c.fill(); c.stroke();
 
       } else if (sp.id === 'bike') {
-        // Exhaust pipe + engine block
         c.fillStyle = '#94a3b8'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
         c.beginPath(); c.moveTo(-35, -8); c.lineTo(-14, 1); c.lineTo(-11, 5); c.lineTo(-34, -3); c.closePath(); c.fill(); c.stroke();
         c.fillStyle = '#475569'; this.rr(c, -8, -8, 16, 12, 3); c.fill(); c.stroke();
-        // USD Gold front fork
-        c.strokeStyle = '#eab308'; c.lineWidth = 4;
+        c.strokeStyle = sp.acc || '#eab308'; c.lineWidth = 4;
         c.beginPath(); c.moveTo(18, -18); c.lineTo(35, 2); c.stroke();
-        // Trellis frame
         c.strokeStyle = '#e2e8f0'; c.lineWidth = 2.4;
         c.beginPath(); c.moveTo(-28, 2); c.lineTo(-6, -12); c.lineTo(20, -15); c.lineTo(4, 3); c.closePath(); c.stroke();
-        // Sculpted tank, seat & front fender
         c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.4;
         c.beginPath();
         c.moveTo(-28, -12); c.quadraticCurveTo(-8, -17, 17, -19); c.lineTo(29, -12); c.lineTo(18, -8); c.lineTo(-14, -7);
         c.closePath(); c.fill(); c.stroke();
-        // Number plate
         c.fillStyle = '#fff'; this.rr(c, 18, -21, 9, 8, 2); c.fill(); c.stroke();
 
       } else if (sp.id === 'truck') {
-        // Wooden cargo crates inside truck bed
         c.fillStyle = '#b45309'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
         this.rr(c, -50, -30, 18, 12, 2); c.fill(); c.stroke();
         this.rr(c, -31, -28, 16, 10, 2); c.fill(); c.stroke();
-        // Ribbed cargo bed
         c.fillStyle = '#94a3b8'; c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
         this.rr(c, -55, -22, 46, 25, 3); c.fill(); c.stroke();
         c.fillStyle = '#64748b'; for (let rx = -48; rx <= -16; rx += 10) c.fillRect(rx, -19, 3, 18);
-        // Chrome vertical exhaust stack
         c.fillStyle = '#cbd5e1'; this.rr(c, -12, -39, 5, 24, 2); c.fill(); c.stroke();
-        // Heavy Cab
         c.fillStyle = grad; c.beginPath();
         c.moveTo(-8, 6); c.lineTo(-8, -36); c.lineTo(26, -36); c.lineTo(36, -14); c.lineTo(54, -8); c.lineTo(54, 6);
         c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = sp.acc || '#fde047'; c.fillRect(-6, -8, 58, 3);
         c.fillStyle = '#38bdf8'; c.beginPath();
         c.moveTo(4, -32); c.lineTo(23, -32); c.lineTo(32, -16); c.lineTo(4, -16); c.closePath(); c.fill(); c.stroke();
         c.fillStyle = '#fde047'; c.beginPath(); c.arc(52, -3, 3.5, 0, 6.283); c.fill(); c.stroke();
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-57, -6, 4, 8); }
 
       } else if (sp.id === 'bus') {
-        // Roof luggage rack
         c.strokeStyle = '#090d16'; c.lineWidth = 2;
         c.fillStyle = '#94a3b8'; this.rr(c, -48, -38, 62, 5, 2); c.fill(); c.stroke();
-        // Coach shell
         c.fillStyle = grad; c.strokeStyle = '#090d16'; c.lineWidth = 2.6;
         c.beginPath(); c.moveTo(-64, 7); c.lineTo(-64, -33); c.lineTo(52, -33); c.lineTo(64, -14); c.lineTo(64, 7); c.closePath(); c.fill(); c.stroke();
-        // Windows + glare
         c.fillStyle = '#38bdf8';
         for (let wx = -54; wx <= 22; wx += 19) {
           this.rr(c, wx, -28, 15, 12, 2); c.fill(); c.stroke();
@@ -2218,12 +2255,10 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-66, -8, 4, 9); }
 
       } else if (sp.id === 'monster') {
-        // Tubular lifted frame + roof lightbar
         c.fillStyle = '#090d16'; c.fillRect(-44, 2, 88, 5);
         c.fillStyle = '#cbd5e1'; c.strokeStyle = '#090d16'; c.lineWidth = 2;
         c.fillRect(-16, -35, 4.5, 24); c.strokeRect(-16, -35, 4.5, 24);
         c.fillStyle = '#fde047'; c.beginPath(); c.arc(-14, -37, 3.5, 0, 6.283); c.fill(); c.stroke();
-        // Pickup shell
         c.fillStyle = grad; c.lineWidth = 2.6;
         c.beginPath();
         c.moveTo(-50, 5); c.lineTo(-50, -16); c.lineTo(-14, -16); c.lineTo(-10, -35);
@@ -2235,22 +2270,18 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-52, -8, 4, 8); }
 
       } else if (sp.id === 'tank') {
-        // Cannon + bore evacuator + muzzle brake
         c.fillStyle = shadeColor(sp.col, -0.1); c.strokeStyle = '#090d16'; c.lineWidth = 2.4;
         this.rr(c, 14, -27, 46, 7, 2); c.fill(); c.stroke();
         this.rr(c, 32, -28.5, 11, 10, 2); c.fill(); c.stroke();
         this.rr(c, 56, -29.5, 9, 12, 2); c.fill(); c.stroke();
-        // Armored turret
         c.fillStyle = grad;
         c.beginPath(); c.moveTo(-24, -15); c.lineTo(-17, -34); c.lineTo(15, -34); c.lineTo(25, -15); c.closePath(); c.fill(); c.stroke();
-        // Sloped hull + side armor skirt
         c.beginPath(); c.moveTo(-55, 4); c.lineTo(-48, -15); c.lineTo(44, -15); c.lineTo(56, -4); c.lineTo(50, 4); c.closePath(); c.fill(); c.stroke();
-        c.fillStyle = '#fde047'; c.font = '900 11px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = sp.acc || '#fde047'; c.font = '900 11px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText('★', 0, -6);
         if (braking) { c.fillStyle = '#ff2a2a'; c.fillRect(-54, -9, 4, 7); }
 
       } else {
-        // Jet Rocket with swept delta fin & cockpit canopy
         c.fillStyle = '#334155'; c.strokeStyle = '#090d16'; c.lineWidth = 2.5;
         this.rr(c, -54, -12, 12, 16, 3); c.fill(); c.stroke();
         c.fillStyle = sp.acc;
@@ -2290,11 +2321,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     for (let i = 0; i < 5; i++) {
       const x = (i * w * 0.25 + t * 14) % (w + 160) - 80;
       const y = h * (0.14 + (i % 2) * 0.12);
-      c.beginPath();
-      c.arc(x, y, 24, 0, 6.283);
-      c.arc(x + 24, y - 8, 28, 0, 6.283);
-      c.arc(x + 50, y, 22, 0, 6.283);
-      c.fill();
+      c.beginPath(); c.arc(x, y, 24, 0, 6.283); c.arc(x + 24, y - 8, 28, 0, 6.283); c.arc(x + 50, y, 22, 0, 6.283); c.fill();
     }
 
     const ux = w * 0.18;
@@ -2343,21 +2370,21 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     c.restore();
   }
 
-  const SAVE_KEY = 'hill_master_save_v4';
+  const SAVE_KEY = 'hill_master_save_v5';
   function loadSave() {
     const fb = {
       coins: 5000, gems: 20, parts: 15, nitroBottles: 5,
-      veh: 'car', drv: 'bill', bio: 'countryside', paint: 'default',
+      veh: 'car', drv: 'bill', bio: 'countryside',
       uVeh: ['car'], uDrv: ['bill'], uBio: ['countryside', 'fingersports', 'mountain'],
-      upg: {}, best: {}, bestDragTime: null,
+      upg: {}, custom: {}, best: {}, bestDragTime: null,
       boostFuel: 0, boost2x: 0, lastFree: 0, dragAttempt: 1,
       tasks: { dist: 0, flips: 0, coins: 0, claimed: {} }
     };
     try {
-      const r = localStorage.getItem(SAVE_KEY) || localStorage.getItem('hcr_web_pro_v4');
+      const r = localStorage.getItem(SAVE_KEY) || localStorage.getItem('hill_master_save_v4');
       if (!r) return fb;
       const p = JSON.parse(r);
-      return { ...fb, ...p, upg: { ...(p.upg || {}) }, best: { ...(p.best || {}) }, tasks: { ...fb.tasks, ...(p.tasks || {}) } };
+      return { ...fb, ...p, upg: { ...(p.upg || {}) }, custom: { ...(p.custom || {}) }, best: { ...(p.best || {}) }, tasks: { ...fb.tasks, ...(p.tasks || {}) } };
     } catch (_) {
       return fb;
     }
@@ -2375,7 +2402,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         scrMenu: $('scr-menu'), mCoins: $('m-coins'), mGems: $('m-gems'), mParts: $('m-parts'), mNitro: $('m-nitro'),
         mNote: $('m-note'), mMid: $('m-mid'),
         btnPaint: $('btn-paint'), btnFree: $('btn-free'), btnBuyNitro: $('btn-buy-nitro'),
-        btnTasks: $('btn-tasks'), btnTrophies: $('btn-trophies'), btnSettings: $('btn-settings'),
+        btnTasks: $('btn-tasks'), btnTrophies: $('btn-trophies'), btnRotMenu: $('btn-rot-menu'), btnSettings: $('btn-settings'),
         tabShop: $('tab-shop'), tabStage: $('tab-stage'), tabVehicle: $('tab-vehicle'), tabTune: $('tab-tune'), btnStart: $('btn-start'),
         hud: $('hud'), d: $('d-val'), b: $('b-val'), c: $('c-val'), g: $('g-val'),
         timerRow: $('timer-row'), tVal: $('t-val'), pFill: $('p-fill'), pPin: $('p-pin'),
@@ -2427,9 +2454,12 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       requestAnimationFrame((t) => this.loop(t));
     }
 
-    getPaintHex() {
-      const p = PAINTS.find((x) => x.id === this.save.paint);
-      return p ? p.hex : null;
+    getVehCustom(vid = this.save.veh) {
+      if (!this.save.custom) this.save.custom = {};
+      if (!this.save.custom[vid]) {
+        this.save.custom[vid] = { wheelScale: 1.0, rideHeight: 0, wheelBase: 0, paintHex: null, accentHex: null, rimStyle: 'alloy' };
+      }
+      return this.save.custom[vid];
     }
 
     sync() {
@@ -2536,11 +2566,15 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
         this.renderMenu();
         this.note('+1 Nitro Bottle Added!', 1);
       };
-      this.el.btnPaint.onclick = () => { ua(); this.openPaintModal(); };
+      this.el.btnPaint.onclick = () => { ua(); this.openCustomizeModal(); };
       this.el.btnTasks.onclick = () => { ua(); this.openTasksModal(); };
       this.el.btnTrophies.onclick = () => { ua(); this.openTrophiesModal(); };
+      this.el.btnRotMenu.onclick = () => { ua(); this.ren.toggleRotate(); };
       this.el.btnSettings.onclick = () => { ua(); this.openSettingsModal(); };
-      this.el.subClose.onclick = () => this.el.mSub.classList.add('hidden');
+      this.el.subClose.onclick = () => {
+        this.el.mSub.classList.add('hidden');
+        this.renderMenu();
+      };
 
       this.el.bm.onclick = () => {
         ua();
@@ -2582,7 +2616,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
     preview() {
       this.ter = new Terrain(this.save.bio, 1337);
-      this.car = new CarPhysics(getSpec(this.save.veh, this.save.upg[this.save.veh], this.getPaintHex()), 120, this.ter);
+      this.car = new CarPhysics(getSpec(this.save.veh, this.save.upg[this.save.veh], this.getVehCustom(this.save.veh)), 120, this.ter);
       this.ren.reset(this.car);
     }
 
@@ -2715,6 +2749,13 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       meta.className = 'sel-meta';
       const unlocked = kind === 'veh' ? this.save.uVeh.includes(cur.id) : this.save.uBio.includes(cur.id);
       meta.innerHTML = `<span>${cur.desc}</span>`;
+      if (kind === 'veh') {
+        const cbtn = document.createElement('button');
+        cbtn.className = 'cust-cta';
+        cbtn.textContent = '🎨 CUSTOMIZE WHEELS / SUSPENSION / PAINT';
+        cbtn.onclick = () => { this.snd.init(); this.openCustomizeModal(); };
+        meta.appendChild(cbtn);
+      }
       if (!unlocked) {
         const ubtn = document.createElement('button');
         ubtn.className = 'unlock-cta';
@@ -2752,13 +2793,12 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       this.note(`Unlocked ${item.name}!`, 1);
     }
 
-    drawCardPreview(cv, item, kind) {
+    drawVehicleToCanvas(cv, vehId, bioId, scOverride = null) {
       const c = cv.getContext('2d');
       const w = cv.width;
       const h = cv.height;
-      const bio = kind === 'bio' ? item : (BIOMES[this.save.bio] || BIOMES.countryside);
-      const vehId = kind === 'veh' ? item.id : this.save.veh;
-      const spec = getSpec(vehId, this.save.upg[vehId], this.getPaintHex());
+      const bio = BIOMES[bioId] || BIOMES.countryside;
+      const spec = getSpec(vehId, this.save.upg[vehId], this.getVehCustom(vehId));
 
       const sg = c.createLinearGradient(0, 0, 0, h);
       sg.addColorStop(0, bio.sky[0]);
@@ -2776,13 +2816,13 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       c.fill();
 
       c.fillStyle = bio.d1;
-      c.fillRect(0, h * 0.72, w, h * 0.28);
+      c.fillRect(0, h * 0.76, w, h * 0.24);
       c.fillStyle = bio.fill;
-      c.fillRect(0, h * 0.69, w, 9);
+      c.fillRect(0, h * 0.73, w, 9);
 
       if (bio.isDrag) {
         c.fillStyle = '#0f172a';
-        c.fillRect(w * 0.78, h * 0.28, 5, h * 0.44);
+        c.fillRect(w * 0.78, h * 0.28, 5, h * 0.48);
         c.fillStyle = '#fff';
         c.fillRect(w * 0.72, h * 0.28, 22, 12);
       }
@@ -2793,12 +2833,20 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       tempCar.rear.wx = spec.rm.x; tempCar.rear.wy = spec.rm.y + spec.rest;
       tempCar.front.wx = spec.fm.x; tempCar.front.wy = spec.fm.y + spec.rest;
 
+      const sc = scOverride || (w > 240 ? 1.12 : 0.76);
+      // Place wheel bottoms cleanly right on top of the ground strip at h * 0.73
+      const wheelBottomLocal = spec.rm.y + spec.rest + spec.R;
       c.save();
-      c.translate(w * 0.5, h * 0.56);
-      const sc = w > 240 ? 1.15 : 0.78;
+      c.translate(w * 0.5, h * 0.73 - wheelBottomLocal * sc);
       c.scale(sc, sc);
       this.ren.drawFullCar(c, tempCar, 0, {}, DRIVERS[this.save.drv]);
       c.restore();
+    }
+
+    drawCardPreview(cv, item, kind) {
+      const bioId = kind === 'bio' ? item.id : this.save.bio;
+      const vehId = kind === 'veh' ? item.id : this.save.veh;
+      this.drawVehicleToCanvas(cv, vehId, bioId);
     }
 
     renderTune(container) {
@@ -2969,22 +3017,114 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       container.appendChild(shell);
     }
 
-    openPaintModal() {
-      this.el.subTitle.textContent = '🎨 PAINT & DRIVER STYLE';
+    /* FULL GARAGE CUSTOMIZER: Wheel Size, Suspension Height, Wheelbase, Paint, Accent, Rims & Driver */
+    openCustomizeModal() {
+      const vid = this.save.veh;
+      const veh = VEHICLES[vid] || VEHICLES.car;
+      const cust = this.getVehCustom(vid);
+
+      this.el.subTitle.textContent = `🎨 CUSTOMIZE · ${veh.name.toUpperCase()}`;
       const b = this.el.subBody;
-      b.innerHTML = `<div style="font-size:12px;font-weight:900;color:#fde047">VEHICLE PAINT</div><div class="swatch-grid" id="sw-paints"></div><div style="font-size:12px;font-weight:900;color:#38bdf8;margin-top:4px">DRIVER CHARACTER</div><div class="swatch-grid" id="sw-drv"></div>`;
+      b.innerHTML = `
+        <canvas class="cust-preview" id="cust-cv" width="460" height="150"></canvas>
+        <div class="slider-grid">
+          <div class="sl-card">
+            <div class="sl-head"><span>🛞 Wheel Size</span><span class="sl-val" id="val-ws">${Math.round((cust.wheelScale || 1) * 100)}%</span></div>
+            <input type="range" id="sl-ws" min="72" max="142" value="${Math.round((cust.wheelScale || 1) * 100)}" />
+          </div>
+          <div class="sl-card">
+            <div class="sl-head"><span>🔩 Suspension Height</span><span class="sl-val" id="val-rh">${cust.rideHeight > 0 ? '+' + cust.rideHeight : cust.rideHeight}</span></div>
+            <input type="range" id="sl-rh" min="-8" max="16" value="${cust.rideHeight || 0}" />
+          </div>
+          <div class="sl-card">
+            <div class="sl-head"><span>↔️ Wheel Stance</span><span class="sl-val" id="val-wb">${cust.wheelBase > 0 ? '+' + cust.wheelBase : cust.wheelBase}</span></div>
+            <input type="range" id="sl-wb" min="-8" max="12" value="${cust.wheelBase || 0}" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:11.5px;font-weight:900;color:#fde047">BODY PAINT &amp; CUSTOM PICKER</span>
+          <label style="font-size:11px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer">Custom Color: <input type="color" id="cust-col-pick" value="${cust.paintHex || veh.col}" style="width:32px;height:22px;border:none;background:none;cursor:pointer" /></label>
+        </div>
+        <div class="swatch-grid" id="sw-paints"></div>
+        <div style="font-size:11.5px;font-weight:900;color:#a3e635">SPRING / ACCENT COLOR</div>
+        <div class="swatch-grid" id="sw-acc"></div>
+        <div style="font-size:11.5px;font-weight:900;color:#38bdf8">RIM STYLE &amp; DRIVER</div>
+        <div class="swatch-grid" id="sw-rims"></div>
+        <div class="swatch-grid" id="sw-drv"></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px">
+          <button class="btn2" id="cust-rst">↺ RESET STOCK</button>
+          <button class="btn1" id="cust-done">✓ SAVE &amp; CLOSE</button>
+        </div>`;
+
+      const custCv = b.querySelector('#cust-cv');
+      const refreshPreview = () => {
+        saveNow(this.save);
+        this.drawVehicleToCanvas(custCv, vid, this.save.bio, 1.35);
+        this.preview();
+      };
+
+      const slWs = b.querySelector('#sl-ws');
+      const slRh = b.querySelector('#sl-rh');
+      const slWb = b.querySelector('#sl-wb');
+      slWs.oninput = () => {
+        cust.wheelScale = Number(slWs.value) / 100;
+        b.querySelector('#val-ws').textContent = `${slWs.value}%`;
+        refreshPreview();
+      };
+      slRh.oninput = () => {
+        cust.rideHeight = Number(slRh.value);
+        b.querySelector('#val-rh').textContent = cust.rideHeight > 0 ? `+${cust.rideHeight}` : `${cust.rideHeight}`;
+        refreshPreview();
+      };
+      slWb.oninput = () => {
+        cust.wheelBase = Number(slWb.value);
+        b.querySelector('#val-wb').textContent = cust.wheelBase > 0 ? `+${cust.wheelBase}` : `${cust.wheelBase}`;
+        refreshPreview();
+      };
+
+      const picker = b.querySelector('#cust-col-pick');
+      picker.oninput = () => {
+        cust.paintHex = picker.value;
+        refreshPreview();
+      };
+
       const sp = b.querySelector('#sw-paints');
       PAINTS.forEach((p) => {
         const btn = document.createElement('button');
-        btn.className = `swatch ${this.save.paint === p.id ? 'sel' : ''}`;
-        btn.innerHTML = `<span class="cdot" style="background:${p.hex || VEHICLES[this.save.veh].col}"></span><span>${p.name}</span>`;
+        btn.className = `swatch ${cust.paintHex === p.hex ? 'sel' : ''}`;
+        btn.innerHTML = `<span class="cdot" style="background:${p.hex || veh.col}"></span><span>${p.name}</span>`;
         btn.onclick = () => {
-          this.save.paint = p.id;
-          saveNow(this.save);
-          this.preview();
-          this.openPaintModal();
+          cust.paintHex = p.hex;
+          refreshPreview();
+          this.openCustomizeModal();
         };
         sp.appendChild(btn);
+      });
+
+      const sa = b.querySelector('#sw-acc');
+      ACCENTS.forEach((a) => {
+        const btn = document.createElement('button');
+        btn.className = `swatch ${cust.accentHex === a.hex ? 'sel' : ''}`;
+        btn.innerHTML = `<span class="cdot" style="background:${a.hex || veh.acc}"></span><span>${a.name}</span>`;
+        btn.onclick = () => {
+          cust.accentHex = a.hex;
+          refreshPreview();
+          this.openCustomizeModal();
+        };
+        sa.appendChild(btn);
+      });
+
+      const sr = b.querySelector('#sw-rims');
+      RIM_STYLES.forEach((r) => {
+        const btn = document.createElement('button');
+        btn.className = `swatch ${(cust.rimStyle || 'alloy') === r.id ? 'sel' : ''}`;
+        btn.innerHTML = `<span>🛞</span><span>${r.name}</span>`;
+        btn.onclick = () => {
+          cust.rimStyle = r.id;
+          refreshPreview();
+          this.openCustomizeModal();
+        };
+        sr.appendChild(btn);
       });
 
       const sd = b.querySelector('#sw-drv');
@@ -3005,12 +3145,24 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           } else {
             return this.note(`Need ${fmtNum(d.cost - this.save.coins)} more coins!`);
           }
-          saveNow(this.save);
-          this.renderMenu();
-          this.openPaintModal();
+          refreshPreview();
+          this.openCustomizeModal();
         };
         sd.appendChild(btn);
       });
+
+      b.querySelector('#cust-rst').onclick = () => {
+        this.save.custom[vid] = { wheelScale: 1.0, rideHeight: 0, wheelBase: 0, paintHex: null, accentHex: null, rimStyle: 'alloy' };
+        saveNow(this.save);
+        this.preview();
+        this.openCustomizeModal();
+      };
+      b.querySelector('#cust-done').onclick = () => {
+        this.el.mSub.classList.add('hidden');
+        this.renderMenu();
+      };
+
+      this.drawVehicleToCanvas(custCv, vid, this.save.bio, 1.35);
       this.el.mSub.classList.remove('hidden');
     }
 
@@ -3064,9 +3216,9 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
       this.el.subTitle.textContent = '⚙️ SETTINGS';
       const b = this.el.subBody;
       b.innerHTML = `
-        <div class="scard"><div><div style="font-size:13px;font-weight:900">🔊 Game Audio</div><div style="font-size:11px;color:var(--dim)">Engine synth & sound effects</div></div><button class="sbtn" id="set-mute">${this.snd.muted ? 'MUTED' : 'ON'}</button></div>
-        <div class="scard"><div><div style="font-size:13px;font-weight:900">↻ Screen Orientation</div><div style="font-size:11px;color:var(--dim)">Rotate 90° for landscape play on phones</div></div><button class="sbtn" id="set-rot">${this.ren.forceRot ? 'ROTATED' : 'AUTO'}</button></div>
-        <div class="scard"><div><div style="font-size:13px;font-weight:900">🗑️ Reset Progress</div><div style="font-size:11px;color:var(--dim)">Clear coins, unlocks & records</div></div><button class="sbtn" style="background:#ef4444;color:#fff" id="set-rst">RESET</button></div>`;
+        <div class="scard"><div><div style="font-size:13px;font-weight:900">🔊 Game Audio</div><div style="font-size:11px;color:var(--dim)">Engine synth &amp; sound effects</div></div><button class="sbtn" id="set-mute">${this.snd.muted ? 'MUTED' : 'ON'}</button></div>
+        <div class="scard"><div><div style="font-size:13px;font-weight:900">↻ Screen Orientation</div><div style="font-size:11px;color:var(--dim)">Auto works in Portrait &amp; Landscape; Rotate forces 90°</div></div><button class="sbtn" id="set-rot">${this.ren.forceRot ? 'ROTATED 90°' : 'AUTO'}</button></div>
+        <div class="scard"><div><div style="font-size:13px;font-weight:900">🗑️ Reset Progress</div><div style="font-size:11px;color:var(--dim)">Clear coins, unlocks &amp; records</div></div><button class="sbtn" style="background:#ef4444;color:#fff" id="set-rst">RESET</button></div>`;
       b.querySelector('#set-mute').onclick = () => {
         this.snd.mute(!this.snd.muted);
         this.el.bm.textContent = this.snd.muted ? '🔇' : '🔊';
@@ -3098,7 +3250,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
 
       saveNow(this.save);
       this.ter = new Terrain(this.save.bio, 1000 + Math.floor(Math.random() * 90000));
-      const spec = getSpec(this.save.veh, this.save.upg[this.save.veh], this.getPaintHex());
+      const spec = getSpec(this.save.veh, this.save.upg[this.save.veh], this.getVehCustom(this.save.veh));
       if (this.save.boostFuel) { spec.fuel *= 1.35; this.save.boostFuel = 0; }
       this.mult = this.save.boost2x ? 2 : 1;
       if (this.save.boost2x) this.save.boost2x = 0;
@@ -3367,7 +3519,6 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
           this.finishRun();
         } else if (this.car.crashed) {
           this.cd += dt;
-          // Capture snapshot ~0.45s after crash so the flipped vehicle settles visibly on the terrain!
           if (!this.snapCaptured && this.cd >= 0.45) {
             this.snapCaptured = true;
             this.crashSnapUrl = this.ren.captureSnapshot(this.car);
@@ -3382,7 +3533,7 @@ html,body{width:100%;height:100%;min-height:420px;overflow:hidden;background:var
     }
   }
 
-  root.__HCR_EXPORTS__ = { BIOMES, VEHICLES, DRIVERS, PAINTS, UPGS, Terrain, CarPhysics, getSpec };
+  root.__HCR_EXPORTS__ = { BIOMES, VEHICLES, DRIVERS, PAINTS, ACCENTS, RIM_STYLES, UPGS, Terrain, CarPhysics, getSpec };
 
   function boot() {
     try {
